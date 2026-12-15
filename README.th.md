@@ -162,7 +162,7 @@ make program
 
 ## เครดิต
 
-พัฒนาโดย **ดร.ณัทกร เกษมสำราญ (Dr. Natthakorn Kasamsumran, NKR)**
+พัฒนาโดย **อาจารย์ ดร.ณัทกร เกษมสำราญ (Dr. Natthakorn Kasamsumran, NKR)**
 ห้องปฏิบัติการวิจัย Embedded Systems and IC Design (ESID) ภาควิชาวิศวกรรมไฟฟ้า คณะวิศวกรรมศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย
 
 ### กิตติกรรมประกาศ
