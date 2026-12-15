@@ -1,0 +1,21 @@
+# Normalise line endings; shell scripts must stay LF even on Windows checkouts
+* text=auto
+*.sh        text eol=lf
+*.py        text eol=lf
+*.mk        text eol=lf
+Makefile    text eol=lf
+*.patch     -text
+
+# Binary files
+*.png       binary
+*.webp      binary
+*.FLM       binary
+*.cai       binary
+
+# Generated sources: hide from diffs and language statistics
+proj_cm55/vision/models/model_*.c     linguist-generated -diff
+proj_cm55/app/fonts/cuee_thai_*.c     linguist-generated -diff
+proj_cm33_ns/services/web_page.c      linguist-generated -diff
+bsps/**                                linguist-vendored
+proj_cm33_ns/third_party/**            linguist-vendored
+docs/**                                linguist-documentation

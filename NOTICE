@@ -1,0 +1,53 @@
+AIoT PSoC(TM) Edge E84 by NKR ESID CUEE
+Copyright 2026 Dr. Natthakorn Kasamsumran (NKR),
+Embedded Systems and IC Design (ESID) Research Laboratory,
+Department of Electrical Engineering, Faculty of Engineering,
+Chulalongkorn University, and contributors.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+--------------------------------------------------------------------------
+Third-party material
+--------------------------------------------------------------------------
+
+This repository contains or adapts material from other projects. Each keeps
+its own licence; docs/CREDITS.md lists every component, where it came from
+and its licence. In summary:
+
+* TESAIoT SDK (tesaiot/tesaiot-pse84-devkit-sdk)
+  Copyright 2024-2026 Thai Embedded Systems Association (TESA)
+  This product includes software developed by the Thai Embedded Systems
+  Association (TESA) under its TESAIoT programme.
+  Apache License 2.0 (text in docs/LICENSE-TESAIoT-Apache-2.0.txt)
+  - board support package configuration for the QWA309 base board
+  - patches/ (GFX wait bound, IRQ flag race, SoftAP DHCP DNS option)
+  - camera image-quality tuning, XIP guard park loop, BGT60 bounded wait
+
+* Infineon Technologies AG / Cypress Semiconductor
+  bsps/TARGET_KIT_PSE84_AI (Apache-2.0 LICENSE and Infineon EULA in that
+  folder), camera-dvp-ov7675 driver, radar register preset, and libraries
+  fetched at build time by `make getlibs` (not stored in this repository).
+
+* LittleFS v2.11.2 - BSD-3-Clause (proj_cm33_ns/third_party/littlefs/LICENSE.md)
+* Bosch Sensortec BMI270 configuration data - BSD-3-Clause
+* Sarabun font by Cadson Demak - SIL Open Font License 1.1
+  (proj_cm55/app/fonts/Sarabun-OFL.txt)
+* Root CA certificates in mqtt_ca_bundle.c - from the Mozilla CA store (certifi)
+
+* Test photo in docs/images/lcd_vision.png and lcd_pages.png: bus.jpg from
+  the Ultralytics repository (AGPL-3.0); faces blurred.
+
+* YOLOv8n / YOLOv8n-cls weights in proj_cm55/vision/models/model_*.c
+  Ultralytics - GNU Affero General Public License v3.0 (AGPL-3.0).
+  These two generated files are AGPL-3.0, not Apache-2.0. A firmware image
+  built with them is subject to AGPL-3.0 when distributed. Build with your
+  own models (tools/vision/pt2fw.py) or obtain an Ultralytics licence if
+  that does not suit you.
+
+A firmware image (.hex) also contains libraries fetched at build time, some
+under the Infineon End User License Agreement. Read "Binary releases" in
+docs/CREDITS.md before you distribute a built image; the notices that must
+travel with an image are in docs/THIRD_PARTY_NOTICES.md.
+
+"PSoC" and "OPTIGA" are trademarks of Infineon Technologies AG. This project
+is not affiliated with or endorsed by Infineon Technologies AG or TESA.

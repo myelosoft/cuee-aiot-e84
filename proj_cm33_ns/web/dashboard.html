@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIoT PSoC Edge E84 by NKR ESID CUEE</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#2a313c;--txt:#e6edf3;--mute:#8b949e;--acc:#f0883e;--ok:#3fb950;--bad:#f85149;--x:#ff7b72;--y:#7ee787;--z:#79c0ff;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(13,17,23,.95);backdrop-filter:blur(6px);z-index:5}
+h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
+h1 b{color:var(--acc)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mute);font-size:12px;white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#23863655}.pill.bad{color:var(--bad);border-color:#f8514955}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:16px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center}
+.card h2 .src{font-size:11px;text-transform:none;letter-spacing:0;color:#6e7681;font-weight:400}
+.wide{grid-column:span 2}@media(max-width:700px){.wide{grid-column:span 1}}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kv div{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.kv small{display:block;color:var(--mute);font-size:11px}
+.kv span{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.unit{font-size:13px;color:var(--mute);font-weight:400;margin-left:3px}
+canvas{width:100%;height:130px;display:block;background:#0d1117;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:#21262d;border:1px solid #363b42;color:var(--txt);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit}
+.btn:hover{border-color:var(--acc)}.btn.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=password],select{background:#0d1117;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 9px;font:inherit;min-width:0}
+.bar{height:10px;background:#0d1117;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ffb366);width:0;transition:width .15s}
+.dot{width:14px;height:14px;border-radius:50%;background:#30363d;display:inline-block;vertical-align:middle;border:1px solid #484f58}
+.dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok);border-color:var(--ok)}
+.lbl{color:var(--mute);font-size:12px}
+.tilt{height:150px;display:flex;align-items:center;justify-content:center;perspective:500px}
+.board{width:150px;height:96px;border-radius:10px;background:linear-gradient(135deg,#1f6feb,#0b3d91);border:2px solid #58a6ff;box-shadow:0 10px 30px #000a;transition:transform .12s linear;display:flex;align-items:center;justify-content:center;font-weight:700;color:#cde}
+.compass{width:170px;height:170px;margin:0 auto;display:block}
+.grid16{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin-top:10px;user-select:none;touch-action:none}
+.grid16 b{aspect-ratio:1;border-radius:3px;background:#21262d;border:1px solid #30363d;cursor:pointer}
+.sw{display:inline-flex;align-items:center;gap:6px;margin-right:12px}
+.pres{font-size:22px;font-weight:700}
+.pres.on{color:var(--ok)}
+.list{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.list div{padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between}
+.list div:hover{background:#1c2128}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#21262d;border:1px solid var(--acc);padding:8px 16px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+footer{color:#6e7681;text-align:center;font-size:12px;padding:6px 0 24px}
+.colors{display:flex;gap:6px;flex-wrap:wrap}
+.colors b{width:26px;height:26px;border-radius:6px;border:2px solid transparent;cursor:pointer}
+.colors b.sel{border-color:#fff}
+.vis{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.vis .cam{flex:1 1 360px;min-width:0;position:relative}
+.vis canvas{height:auto;aspect-ratio:4/3;margin-top:0;image-rendering:auto}
+.vis .side{flex:1 1 240px;min-width:0}
+.ailab{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.ailab b{flex:1 1 70px;min-width:0;overflow:hidden;text-overflow:ellipsis}.ailab .lbl{min-width:70px}.ailab .btn{padding:4px 9px}
+.aicols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:8px}
+.aicols h3{font-size:12px;color:var(--acc);margin:0 0 6px;font-weight:600}
+#aiPlot{height:110px}
+table.cm{border-collapse:collapse;font-size:12px;margin-top:4px}
+table.cm th,table.cm td{border:1px solid var(--line);padding:3px 7px;text-align:center;min-width:34px}
+table.cm th{color:var(--mute);font-weight:500}
+table.cm td.g{background:#23863655}table.cm td.b{background:#f8514944}
+.ailive{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center}
+.ailive .aitop{grid-column:1/-1;font-size:24px;font-weight:700;color:var(--acc)}
+.ailive .aitop small{font-size:13px;color:var(--mute);font-weight:400}
+.aip{grid-column:1/-1;display:grid;grid-template-columns:90px 1fr 30px;gap:8px;align-items:center;font-size:12px}
+input[type=range]{accent-color:var(--acc)}
+.mbt{width:100%;border-collapse:collapse;font-size:13px}.mbt th,.mbt td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+.mbt th{color:var(--mute);font-weight:500;font-size:12px}.mbv{font-size:16px;font-weight:600}
+.mbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+.mbgrid label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute);min-width:0}
+#mbLog{font-size:12px;max-height:180px;overflow:auto;margin-top:6px}#mbLog code{font-size:12px;word-break:break-all}
+.vmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#161b22e6;border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center;max-width:85%}
+.res div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
+.res i{display:inline-block;height:8px;background:var(--acc);border-radius:4px;vertical-align:middle;margin-right:6px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.rl{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;margin-top:6px;font-size:13px}
+.rl .t{flex:1;min-width:0}.rl .t small{color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl.on{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}.rl.off{opacity:.55}
+.rb{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:10px;font-size:13px}
+.rb>b{color:var(--mute);font-weight:600;font-size:12px}.rb .row{gap:6px}
+.chip{font-size:12px;padding:4px 8px}
+.mform{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mform label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mute);min-width:0}
+.mform .full{grid-column:span 2}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt)}
+textarea{background:#0d1117;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 9px;font:12px/1.3 ui-monospace,Consolas,monospace;width:100%;min-height:90px}
+code{background:#0d1117;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:12px ui-monospace,Consolas,monospace;word-break:break-all}
+details summary{cursor:pointer;color:var(--mute);font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>AIoT</b> PSoC&trade; Edge E84 <span style="color:var(--mute);font-weight:400">by NKR ESID CUEE</span></h1>
+  <div class="pills">
+    <span class="pill" id="pLink">connecting…</span>
+    <span class="pill" id="pNet">Wi-Fi –</span>
+    <span class="pill" id="pUp">up –</span>
+    <span class="pill" id="pCm55">CM55 –</span>
+    <span class="pill" id="pMq">MQTT –</span>
+    <span class="pill" id="pTime">time –</span>
+  </div>
+</header>
+
+<main>
+  <!-- Vision -->
+  <section class="card wide">
+    <h2>Vision <span class="src">OV7675 camera · Ethos-U55 NPU · CM55</span></h2>
+    <div class="vis">
+      <div class="cam">
+        <canvas id="vcan" width="640" height="480"></canvas>
+        <div class="vmsg" id="vmsg">Press Start to open the camera</div>
+      </div>
+      <div class="side">
+        <div class="row">
+          <button class="btn" id="vstart" onclick="vToggle()" style="min-width:96px">Start</button>
+          <button class="btn" id="vm0" onclick="post('/api/vision?mode=classify').then(vpoll)">Classify</button>
+          <button class="btn" id="vm1" onclick="post('/api/vision?mode=detect').then(vpoll)">Detect</button>
+        </div>
+        <div class="lbl" style="margin-top:10px">Detection threshold <b id="vconfv">–</b></div>
+        <input type="range" id="vconf" min="5" max="95" step="5" onchange="post('/api/vision?conf='+this.value)">
+        <div class="row" style="margin-top:6px">
+          <button class="btn" id="vo4" onclick="vOpt(4)">Mirror</button>
+          <button class="btn" id="vo8" onclick="vOpt(8)">Flip</button>
+          <button class="btn" id="vo2" onclick="vOpt(2)" title="red and blue exchanged">R⇄B</button>
+          <button class="btn" id="vo1" onclick="vOpt(1)" title="RGB565 byte order">Bytes</button>
+        </div>
+        <div class="kv" style="margin-top:10px">
+          <div><small>NPU ms</small><span id="vnpu">–</span></div>
+          <div><small>inferences/s</small><span id="vfps">–</span></div>
+          <div><small>camera fps</small><span id="vcam">–</span></div>
+        </div>
+        <div class="lbl" id="vmodel" style="margin-top:8px">–</div>
+        <div class="res" id="vres" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motion -->
+  <section class="card wide">
+    <h2>Motion <span class="src">BMI270 · CM33 · 50 Hz</span></h2>
+    <div class="row" style="align-items:stretch">
+      <div style="flex:1 1 280px;min-width:0">
+        <div class="kv">
+          <div><small>acc X m/s²</small><span id="ax">–</span></div>
+          <div><small>acc Y</small><span id="ay">–</span></div>
+          <div><small>acc Z</small><span id="az">–</span></div>
+          <div><small>gyro X °/s</small><span id="gx">–</span></div>
+          <div><small>gyro Y</small><span id="gy">–</span></div>
+          <div><small>gyro Z</small><span id="gz">–</span></div>
+        </div>
+        <canvas id="cAcc"></canvas>
+      </div>
+      <div style="flex:0 1 220px">
+        <div class="tilt"><div class="board" id="board">E84</div></div>
+        <div class="kv" style="grid-template-columns:1fr 1fr">
+          <div><small>pitch °</small><span id="pitch">–</span></div>
+          <div><small>roll °</small><span id="roll">–</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compass -->
+  <section class="card">
+    <h2>Compass <span class="src">BMM350 · I3C</span></h2>
+    <svg class="compass" viewBox="-100 -100 200 200">
+      <circle r="92" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+      <g id="ticks"></g>
+      <text y="-70" text-anchor="middle" fill="#f85149" font-size="16" font-weight="700">N</text>
+      <text y="80" text-anchor="middle" fill="#8b949e" font-size="14">S</text>
+      <text x="76" y="5" text-anchor="middle" fill="#8b949e" font-size="14">E</text>
+      <text x="-76" y="5" text-anchor="middle" fill="#8b949e" font-size="14">W</text>
+      <g id="needle" style="transition:transform .2s linear">
+        <polygon points="0,-62 9,0 -9,0" fill="#f85149"/>
+        <polygon points="0,62 9,0 -9,0" fill="#c9d1d9"/>
+        <circle r="6" fill="#161b22" stroke="#c9d1d9"/>
+      </g>
+    </svg>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <div><span class="big" id="head">–</span><span class="unit">°</span></div>
+      <div class="lbl" id="cal">calibration: turn the board a full circle</div>
+    </div>
+    <div class="kv" style="margin-top:8px">
+      <div><small>X µT</small><span id="mx">–</span></div>
+      <div><small>Y µT</small><span id="my">–</span></div>
+      <div><small>Z µT</small><span id="mz">–</span></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="post('/api/compass/reset')">Reset calibration</button></div>
+  </section>
+
+  <!-- Environment -->
+  <section class="card">
+    <h2>Environment <span class="src">SHT40 · DPS368</span></h2>
+    <div class="row" style="justify-content:space-between">
+      <div><div class="lbl">Temperature</div><span class="big" id="t">–</span><span class="unit">°C</span></div>
+      <div><div class="lbl">Humidity</div><span class="big" id="rh">–</span><span class="unit">%</span></div>
+    </div>
+    <div class="kv" style="margin-top:10px">
+      <div><small>pressure hPa</small><span id="pr">–</span></div>
+      <div><small>altitude m</small><span id="alt">–</span></div>
+      <div><small>baro temp °C</small><span id="bt">–</span></div>
+    </div>
+    <canvas id="cEnv"></canvas>
+  </section>
+
+  <!-- Radar -->
+  <section class="card">
+    <h2>Radar <span class="src">BGT60TR13C 60 GHz · CM55</span></h2>
+    <div class="row" style="justify-content:space-between">
+      <div class="pres" id="pres">–</div>
+      <div class="lbl" id="rframes">frames –</div>
+    </div>
+    <div class="lbl" style="margin-top:10px">motion</div>
+    <div class="bar"><i id="rbar"></i></div>
+    <canvas id="cRad"></canvas>
+  </section>
+
+  <!-- Microphone -->
+  <section class="card">
+    <h2>Microphone <span class="src">PDM · CM55</span></h2>
+    <div><span class="big" id="mic">–</span><span class="unit">dBFS</span> <span class="lbl" id="micpk"></span></div>
+    <div class="bar" style="margin-top:10px"><i id="micbar"></i></div>
+    <canvas id="cMic"></canvas>
+  </section>
+
+  <!-- Base board -->
+  <section class="card">
+    <h2>QWA309 base board <span class="src">pots · buttons · CapSense</span></h2>
+    <div id="pots"></div>
+    <div style="margin-top:12px">
+      <span class="sw"><i class="dot" id="sw5"></i>SW5</span>
+      <span class="sw"><i class="dot" id="sw6"></i>SW6</span>
+      <span class="sw"><i class="dot" id="cb0"></i>BTN0</span>
+      <span class="sw"><i class="dot" id="cb1"></i>BTN1</span>
+    </div>
+    <div style="margin-top:10px" id="capsw"></div>
+    <div class="lbl" style="margin-top:10px">CapSense slider <span id="slv"></span></div>
+    <div class="bar"><i id="slbar"></i></div>
+    <div class="lbl" id="capinfo" style="margin-top:6px"></div>
+  </section>
+
+  <!-- Controls -->
+  <section class="card">
+    <h2>Controls</h2>
+    <div class="lbl">User LEDs (SoM)</div>
+    <div class="row" style="margin:6px 0 14px">
+      <button class="btn" id="led0" onclick="post('/api/led?i=0&toggle=1')">LED 1</button>
+      <button class="btn" id="led1" onclick="post('/api/led?i=1&toggle=1')">LED 2</button>
+    </div>
+    <div class="lbl">On-board LCD page</div>
+    <div class="row" style="margin:6px 0 14px" id="pages"></div>
+    <div class="lbl">Message to the LCD</div>
+    <div class="row" style="margin-top:6px">
+      <input type="text" id="toast" maxlength="95" placeholder="Hello CUEE! / สวัสดีครับ" style="flex:1">
+      <button class="btn" onclick="sendToast()">Send</button>
+    </div>
+  </section>
+
+  <!-- RGB matrix -->
+  <section class="card">
+    <h2>RGB matrix 16×8 <span class="src">DFR0522 · CM55</span></h2>
+    <div class="row" id="modes"></div>
+    <div class="colors" id="colors" style="margin-top:10px"></div>
+    <div class="grid16" id="grid"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" onclick="fillAll()">Fill</button>
+      <button class="btn" onclick="clearAll()">Clear</button>
+      <span class="lbl">tap/drag on the grid to paint (manual mode)</span>
+    </div>
+  </section>
+
+  <!-- Wi-Fi -->
+  <section class="card">
+    <h2>Wi-Fi <span class="src">CYW55513</span></h2>
+    <div class="kv" style="grid-template-columns:1fr 1fr">
+      <div><small>station</small><span id="wssid" style="font-size:14px">–</span></div>
+      <div><small>IP</small><span id="wip" style="font-size:14px">–</span></div>
+      <div><small>RSSI / channel</small><span id="wrssi" style="font-size:14px">–</span></div>
+      <div><small>SoftAP</small><span id="wap" style="font-size:14px">–</span></div>
+    </div>
+    <div class="lbl" id="werr" style="margin-top:6px;color:var(--warn)"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="scanBtn" onclick="scan()">Scan</button>
+      <button class="btn" onclick="post('/api/wifi/ap?on=1')">AP on</button>
+      <button class="btn" onclick="post('/api/wifi/ap?on=0')">AP off</button>
+    </div>
+    <div class="list" id="aps"></div>
+    <div class="row" style="margin-top:10px">
+      <input type="text" id="jssid" placeholder="SSID" style="flex:1 1 120px">
+      <input type="password" id="jpass" placeholder="password" style="flex:1 1 120px">
+      <button class="btn" onclick="join()">Join</button>
+    </div>
+    <div class="row" style="margin-top:8px"><span class="lbl">A network you join is remembered (flash).</span>
+      <button class="btn" onclick="if(confirm('Forget the saved Wi-Fi network?'))post('/api/wifi/forget').then(j=>j&&j.ok&&toast('forgotten (after the next restart)'))">Forget saved</button></div>
+  </section>
+
+  <!-- MQTT -->
+  <section class="card">
+    <h2>MQTT <span class="src">IoT broker · CM33</span></h2>
+    <div class="row"><i class="dot" id="mdot"></i><b id="mstate">–</b><span class="lbl" id="mhost"></span></div>
+    <div class="lbl" id="merr" style="margin-top:4px;color:var(--warn)"></div>
+    <div class="kv" style="margin-top:8px">
+      <div><small>sent</small><span id="mtx">–</span></div>
+      <div><small>received</small><span id="mrx">–</span></div>
+      <div><small>connected</small><span id="msince" style="font-size:14px">–</span></div>
+    </div>
+    <div class="lbl" style="margin-top:10px">Quick start</div>
+    <div class="row" style="margin-top:4px">
+      <button class="btn" onclick="mPreset('test.mosquitto.org',1883,0)">Mosquitto</button>
+      <button class="btn" onclick="mPreset('broker.hivemq.com',1883,0)">HiveMQ</button>
+      <button class="btn" onclick="mPreset('broker.emqx.io',8883,1)">EMQX (TLS)</button>
+      <button class="btn" onclick="mPreset('',8883,1,'xxxxxxxx.s1.eu.hivemq.cloud')">HiveMQ Cloud</button>
+      <button class="btn" onclick="mPreset('',1883,0,'192.168.1.x (own EMQX / Mosquitto)')">Own broker</button>
+    </div>
+    <div class="mform">
+      <label class="full">broker host<input type="text" id="mHost" autocomplete="off"></label>
+      <label>port<input type="text" id="mPort" inputmode="numeric"></label>
+      <label>security<select id="mTls"><option value="0">plain TCP</option><option value="1">TLS (verify)</option><option value="2">TLS (no verify)</option></select></label>
+      <label>username<input type="text" id="mUser" autocomplete="off"></label>
+      <label>password<input type="password" id="mPass" autocomplete="new-password"></label>
+      <label>client id<input type="text" id="mId" autocomplete="off"></label>
+      <label>topic prefix<input type="text" id="mBase" autocomplete="off"></label>
+      <label>telemetry every (s)<input type="text" id="mInt" inputmode="numeric"></label>
+      <label style="justify-content:flex-end"><span class="chk"><input type="checkbox" id="mCmd">accept commands</span>
+        <span class="chk"><input type="checkbox" id="mHa">Home Assistant</span></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn on" onclick="mSave(1)">Save &amp; connect</button>
+      <button class="btn" onclick="mSave(0)">Disconnect</button>
+    </div>
+    <div class="lbl" id="mtopics" style="margin-top:10px"></div>
+    <details><summary>Own CA certificate (self-hosted broker with TLS)</summary>
+      <div class="lbl" style="margin:6px 0">Paste the broker's CA in PEM. Used instead of the built-in roots (Let's Encrypt, DigiCert, Amazon) while security is "TLS (verify)". Saved on the board's flash-off.</div>
+      <textarea id="mCa" placeholder="-----BEGIN CERTIFICATE-----"></textarea>
+      <div class="row" style="margin-top:6px"><button class="btn" onclick="mCaUp()">Upload CA</button><button class="btn" onclick="mCaClr()">Remove</button><span class="lbl" id="mCaSt"></span></div>
+    </details>
+  </section>
+
+  <!-- AI Studio -->
+  <section class="card wide" id="aiCard">
+    <h2>AI Studio <span class="src">record → train → deploy · runs on the board (CM55)</span></h2>
+    <div class="lbl">Teach the board your own gestures, sounds or radar patterns — no coding, no Python, works offline. The result can drive rules, MQTT, Node-RED and the LCD.</div>
+    <div class="row" id="aiTabs" style="margin-top:8px">
+      <button class="btn on" data-src="motion">Motion (IMU)</button><button class="btn" data-src="sound">Sound (mic)</button><button class="btn" data-src="radar">Radar</button>
+    </div>
+    <div class="aicols">
+      <div>
+        <h3>1 · Collect examples</h3>
+        <div class="lbl" id="aiHelp"></div>
+        <div class="row" style="margin-top:6px"><input type="text" id="aiNewLab" placeholder="new label, e.g. wave / โบกมือ" maxlength="23" style="flex:1"><button class="btn" id="aiAddLab">Add label</button></div>
+        <div id="aiLabels"></div>
+        <canvas id="aiPlot"></canvas>
+        <div class="row" style="margin-top:6px">
+          <button class="btn chip" id="aiPlay">▶ listen</button><button class="btn chip" id="aiDelSample">delete this sample</button>
+          <span class="lbl" id="aiCount"></span>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn chip" id="aiExport">Export dataset</button>
+          <label class="btn chip">Import<input type="file" id="aiImport" accept=".json,application/json" style="display:none"></label>
+          <button class="btn chip" id="aiClear">Clear</button>
+        </div>
+      </div>
+      <div>
+        <h3>2 · Train (in this browser)</h3>
+        <div class="row">
+          <span class="lbl">network</span><select id="aiHidden"><option value="16">small (16)</option><option value="32" selected>medium (32)</option><option value="64">large (64)</option><option value="64,32">deep (64 + 32)</option></select>
+          <span class="lbl">epochs</span><input type="text" id="aiEpochs" value="60" style="width:56px" inputmode="numeric">
+          <button class="btn on" id="aiTrain">Train</button><button class="btn" id="aiStop" style="display:none">Stop</button>
+        </div>
+        <div class="lbl" id="aiTrainHint" style="margin-top:4px"></div>
+        <div class="bar" style="margin-top:8px"><i id="aiProg"></i></div>
+        <div class="lbl" id="aiStatus" style="margin-top:6px;min-height:18px"></div>
+        <div id="aiResult"></div>
+        <h3 style="margin-top:12px">3 · Deploy to the board</h3>
+        <div class="row">
+          <input type="text" id="aiName" placeholder="model name" maxlength="27" style="flex:1">
+          <span class="lbl">sure enough at</span><input type="range" id="aiThr" min="30" max="95" value="60" style="width:90px"><span class="lbl" id="aiThrV">60 %</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="aiTestBtn">Test once</button><button class="btn on" id="aiDeploy">Deploy</button><button class="btn" id="aiDl">Download .cai</button>
+        </div>
+        <h3 style="margin-top:12px">On the board now</h3>
+        <div id="aiLive"><div class="lbl">…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section class="card wide">
+    <h2>Automation rules <span class="src">no-code · runs on the board · saved to flash</span></h2>
+    <div class="lbl">IF a sensor meets a condition THEN do something — works without Wi-Fi or a PC. Pick from the lists, no coding.</div>
+    <div class="row" style="margin-top:8px">
+      <span class="lbl">Examples:</span>
+      <button class="btn chip" onclick="rEx(0)">Hot &gt; 30 °C → LED + LCD</button>
+      <button class="btn chip" onclick="rEx(1)">Someone there (radar) → LCD + MQTT</button>
+      <button class="btn chip" onclick="rEx(2)">Camera sees person → LED</button>
+      <button class="btn chip" onclick="rEx(3)">Shake the board → RGB compass</button>
+      <button class="btn chip" onclick="rEx(4)">18:00 every day → LCD message</button>
+      <button class="btn chip" onclick="rEx(5)">Loud sound → LED blink</button>
+      <button class="btn chip" onclick="rEx(6)">Hot AND someone there → LED 2</button>
+    </div>
+    <div id="rlist"></div>
+    <div class="rb">
+      <b>IF</b><div class="row"><select id="rVar" onchange="rHint()"></select><select id="rOp">
+        <option value="gt">&gt;</option><option value="lt">&lt;</option><option value="ge">≥</option><option value="le">≤</option><option value="eq">=</option><option value="ne">≠</option></select>
+        <input type="text" id="rVal" style="width:110px" placeholder="value"><span class="lbl" id="rNow"></span></div>
+      <b>AND IF</b><div class="row"><select id="rVar2" onchange="rHint()"></select><select id="rOp2">
+        <option value="gt">&gt;</option><option value="lt">&lt;</option><option value="ge">≥</option><option value="le">≤</option><option value="eq">=</option><option value="ne">≠</option></select>
+        <input type="text" id="rVal2" style="width:110px" placeholder="value"><span class="lbl" id="rNow2"></span></div>
+      <b>FOR</b><div class="row"><input type="text" id="rHold" style="width:60px" value="0" inputmode="numeric"><span class="lbl">s continuously (0 = at once)</span></div>
+      <b>THEN</b><div class="row" id="rA1"></div>
+      <b>AND</b><div class="row" id="rA2"></div>
+      <b>WHEN IT ENDS</b><div class="row" id="rE1"></div>
+      <b>NAME</b><div class="row"><input type="text" id="rName" style="width:160px" placeholder="My rule" maxlength="23">
+        <span class="lbl">repeat at most every</span><input type="text" id="rCool" style="width:60px" value="10" inputmode="numeric"><span class="lbl">s</span></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn on" onclick="rAdd()" id="rAddBtn">Add rule</button>
+      <button class="btn" onclick="rCancel()" id="rCancelBtn" style="display:none">Cancel edit</button>
+      <span class="lbl" id="rMsg"></span>
+    </div>
+  </section>
+
+  <!-- Modbus RS-485 -->
+  <section class="card wide" id="mbCard">
+    <h2>Modbus RTU <span class="src">RS-485 · ISL3178 · SCB7 · CM33</span></h2>
+    <div class="lbl">Wire the device's A/B to the base board's RS-485 terminal and slide <b>SW14 ON</b>. While Modbus is on, the camera and the SW5/SW6 buttons are off: they share P17.5/P17.7 with the transceiver.</div>
+    <div class="row" style="margin-top:8px"><i class="dot" id="mbDot"></i><b id="mbState">–</b><span class="lbl" id="mbStatus"></span><span class="lbl" id="mbEcho"></span></div>
+    <div class="lbl" id="mbStats" style="margin-top:2px"></div>
+    <div class="mbgrid">
+      <label>Modbus<span class="chk"><input type="checkbox" id="mbEn">on</span></label>
+      <label>baud<select id="mbBaud"><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>14400</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label>
+      <label>parity<select id="mbPar"><option value="N">none</option><option value="E">even</option><option value="O">odd</option></select></label>
+      <label>stop bits<select id="mbStop"><option>1</option><option>2</option></select></label>
+      <label>answer timeout (ms)<input type="text" id="mbTmo" value="300" inputmode="numeric"></label>
+      <label>MQTT<span class="chk"><input type="checkbox" id="mbMqw">allow writes</span></label>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn on" id="mbSave">Save</button><button class="btn" id="mbXy">+ XY-MD02 (temp + humidity)</button></div>
+    <h3 style="font-size:12px;color:var(--acc);margin:14px 0 4px">Points — read every few seconds; values go to MQTT (<code>mb</code>), rules (<code>mb1</code>…<code>mb8</code>) and this page</h3>
+    <div style="overflow-x:auto"><table class="mbt"><thead><tr><th>name</th><th>slave</th><th>fc</th><th>address</th><th>type</th><th>value</th><th>status</th><th></th></tr></thead><tbody id="mbRows"></tbody></table></div>
+    <div class="mbgrid">
+      <label>name<input type="text" id="mbPName" maxlength="15" placeholder="temp"></label>
+      <label>slave<input type="text" id="mbPSlave" value="1" inputmode="numeric"></label>
+      <label>function<select id="mbPFc"><option value="3">03 holding</option><option value="4" selected>04 input</option><option value="1">01 coil</option><option value="2">02 discrete in</option></select></label>
+      <label>address (0x..)<input type="text" id="mbPAddr" value="0x0001"></label>
+      <label>type<select id="mbPType"></select></label>
+      <label>× scale<input type="text" id="mbPScale" value="1"></label>
+      <label>unit<input type="text" id="mbPUnit" maxlength="7"></label>
+      <label>every (s)<input type="text" id="mbPEvery" value="2" inputmode="numeric"></label>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="mbAdd">Add point</button></div>
+    <details style="margin-top:12px"><summary>Tools — send one request · scan the bus · traffic</summary>
+      <div class="mbgrid">
+        <label>slave<input type="text" id="mbRSlave" value="1" inputmode="numeric"></label>
+        <label>function<select id="mbRFc"></select></label>
+        <label>address (0x..)<input type="text" id="mbRAddr" value="0x0001"></label>
+        <label><span id="mbRNLab">count</span><input type="text" id="mbRN" value="2"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn on" id="mbSend">Send</button></div>
+      <div id="mbRes" style="margin-top:6px;font-size:13px"></div>
+      <div class="mbgrid" style="margin-top:14px">
+        <label>scan from<input type="text" id="mbSFrom" value="1" inputmode="numeric"></label>
+        <label>to<input type="text" id="mbSTo" value="10" inputmode="numeric"></label>
+        <label>function<select id="mbSFc"><option value="3">03 holding</option><option value="4" selected>04 input</option></select></label>
+        <label>address<input type="text" id="mbSAddr" value="0x0001"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="mbScan">Scan</button><span class="lbl" id="mbScanRes"></span></div>
+      <div class="lbl" style="margin-top:12px">Traffic (newest first): → sent, ← received</div>
+      <div id="mbLog"></div>
+    </details>
+  </section>
+
+  <!-- Time & storage -->
+  <section class="card">
+    <h2>Time &amp; storage <span class="src">NTP · LittleFS 52 MB</span></h2>
+    <div class="kv" style="grid-template-columns:1fr 1fr">
+      <div><small>local time</small><span id="tnow" style="font-size:14px">–</span></div>
+      <div><small>NTP</small><span id="tsync" style="font-size:14px">–</span></div>
+      <div><small>flash used</small><span id="sused" style="font-size:14px">–</span></div>
+      <div><small>saved writes / errors</small><span id="swr" style="font-size:14px">–</span></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input type="text" id="tSrv" placeholder="pool.ntp.org" style="flex:1 1 130px">
+      <select id="tTz"></select>
+      <button class="btn" onclick="tSave()">Save</button>
+    </div>
+    <div class="lbl" id="sstat" style="margin-top:8px"></div>
+    <div class="lbl" id="sfiles" style="margin-top:4px"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" onclick="if(confirm('Forget Wi-Fi, MQTT, time zone and all rules?'))post('/api/settings/reset','confirm=yes').then(j=>j&&j.ok&&toast('settings cleared'))">Reset settings</button>
+      <button class="btn" onclick="if(confirm('Erase the whole 52 MB volume (also files from other firmware)?'))post('/api/storage/format','confirm=yes').then(j=>j&&j.ok&&toast('formatted'))">Format flash</button>
+    </div>
+  </section>
+
+  <!-- System -->
+  <section class="card">
+    <h2>System</h2>
+    <div class="kv">
+      <div><small>CM33 heap free</small><span id="heap">–</span></div>
+      <div><small>heap min</small><span id="heapmin">–</span></div>
+      <div><small>LCD fps</small><span id="fps">–</span></div>
+      <div><small>IMU temp °C</small><span id="it">–</span></div>
+      <div><small>HTTP req</small><span id="req">–</span></div>
+      <div><small>MAC</small><span id="mac" style="font-size:11px">–</span></div>
+    </div>
+    <div class="lbl" id="info" style="margin-top:10px"></div>
+  </section>
+</main>
+<footer>AIoT PSoC Edge E84 by NKR ESID CUEE · own firmware on the TESAIoT Dev Kit · CM33 (sensors/Wi-Fi/web/MQTT) + CM55 (LCD/radar/mic/camera/NPU)</footer>
+<div class="toast" id="tst"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=['#000000','#ff3030','#30ff30','#ffff30','#3060ff','#c040ff','#30ffff','#ffffff'];
+const CNAMES=['off','red','green','yellow','blue','purple','cyan','white'];
+const MODES=['Manual','Pots','Compass','Radar','Sound'];
+const PAGES=['Home','Motion','Env','Board','Wi-Fi','Vision'];
+let color=1,state=null,busy=false,fails=0,painting=false;
+const px=new Array(128).fill(0);
+
+function toast(m){const t=$('tst');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1600);}
+async function post(url,body){
+  try{const r=await fetch(url,{method:'POST',headers:body?{'Content-Type':'application/x-www-form-urlencoded'}:{},body});
+      const j=await r.json();if(!j.ok)toast(j.error||'error');return j;}catch(e){toast('request failed');}
+}
+function f(v,d){return (v===null||v===undefined)?'–':Number(v).toFixed(d);}
+
+/* tiny line chart */
+class Chart{
+  constructor(id,series,opt){this.c=$(id);this.s=series;this.o=opt||{};this.d=series.map(()=>[]);this.n=this.o.n||120;}
+  push(vals){vals.forEach((v,i)=>{const a=this.d[i];a.push(v);if(a.length>this.n)a.shift();});}
+  draw(){
+    const c=this.c,dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+    if(c.width!==w*dpr){c.width=w*dpr;c.height=h*dpr;}
+    const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    let lo=this.o.min,hi=this.o.max;
+    if(lo===undefined||hi===undefined){let a=Infinity,b=-Infinity;this.d.forEach(s=>s.forEach(v=>{if(v!=null){a=Math.min(a,v);b=Math.max(b,v);}}));
+      if(!isFinite(a)){a=0;b=1;} if(b-a<1e-6){a-=1;b+=1;} const m=(b-a)*.1; if(lo===undefined)lo=a-m; if(hi===undefined)hi=b+m;}
+    g.strokeStyle='#21262d';g.lineWidth=1;for(let i=1;i<4;i++){const y=h*i/4;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+    this.d.forEach((s,i)=>{g.strokeStyle=this.s[i];g.lineWidth=1.6;g.beginPath();
+      s.forEach((v,k)=>{const x=w*k/(this.n-1),y=h-(h*(v-lo)/(hi-lo));k?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();});
+    g.fillStyle='#6e7681';g.font='10px system-ui';g.fillText(hi.toFixed(1),4,11);g.fillText(lo.toFixed(1),4,h-3);
+  }
+}
+const cAcc=new Chart('cAcc',['#ff7b72','#7ee787','#79c0ff']);
+const cEnv=new Chart('cEnv',['#f0883e']);
+const cRad=new Chart('cRad',['#7ee787'],{min:0});
+const cMic=new Chart('cMic',['#d2a8ff'],{min:-90,max:0});
+
+/* static UI */
+(function(){
+  const t=$('ticks');let s='';for(let a=0;a<360;a+=15){const r1=a%90?84:78;const x1=Math.sin(a*Math.PI/180),y1=-Math.cos(a*Math.PI/180);
+    s+=`<line x1="${x1*r1}" y1="${y1*r1}" x2="${x1*90}" y2="${y1*90}" stroke="#484f58" stroke-width="${a%90?1:2}"/>`;}t.innerHTML=s;
+  $('pots').innerHTML=[1,2,3,4].map(i=>`<div class="row" style="margin-bottom:6px"><span class="lbl" style="width:34px">VR${i}</span><div class="bar" style="flex:1"><i id="pb${i}"></i></div><span id="pv${i}" style="width:66px;text-align:right;font-variant-numeric:tabular-nums">–</span></div>`).join('');
+  $('modes').innerHTML=MODES.map((m,i)=>`<button class="btn" id="m${i}" onclick="post('/api/rgb?mode=${i}')">${m}</button>`).join('');
+  $('pages').innerHTML=PAGES.map((p,i)=>`<button class="btn" id="pg${i}" onclick="post('/api/lcd?page=${i}')">${p}</button>`).join('');
+  $('colors').innerHTML=COLORS.map((c,i)=>`<b title="${CNAMES[i]}" style="background:${c}" id="c${i}" onclick="pick(${i})"></b>`).join('');
+  const g=$('grid');for(let i=0;i<128;i++){const b=document.createElement('b');b.dataset.i=i;g.appendChild(b);}
+  g.addEventListener('pointerdown',e=>{painting=true;paint(e);});g.addEventListener('pointermove',e=>{if(painting)paint(e);});
+  window.addEventListener('pointerup',()=>painting=false);pick(1);
+})();
+function pick(i){color=i;document.querySelectorAll('.colors b').forEach((b,k)=>b.classList.toggle('sel',k===i));}
+function paint(e){const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||el.parentNode!==$('grid'))return;
+  const i=+el.dataset.i;if(px[i]===color)return;px[i]=color;el.style.background=color?COLORS[color]:'#21262d';
+  post(`/api/rgb?x=${i%16}&y=${Math.floor(i/16)}&c=${color}`);}
+function fillAll(){px.fill(color);document.querySelectorAll('#grid b').forEach(b=>b.style.background=color?COLORS[color]:'#21262d');post('/api/rgb?fill='+color);}
+function clearAll(){px.fill(0);document.querySelectorAll('#grid b').forEach(b=>b.style.background='#21262d');post('/api/rgb?clear=1');}
+function sendToast(){const v=$('toast').value.trim();if(new TextEncoder().encode(v).length>95){toast('95 bytes max (about 31 Thai letters)');return;}if(v)post('/api/lcd?toast='+encodeURIComponent(v)).then(()=>toast('sent'));}
+async function scan(){$('scanBtn').disabled=true;await post('/api/wifi/scan');
+  for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,500));const j=await (await fetch('/api/wifi/list')).json();if(!j.busy&&i>1){showAps(j.aps);break;}}
+  $('scanBtn').disabled=false;}
+function showAps(a){$('aps').innerHTML=a.map(x=>`<div onclick="$('jssid').value=this.dataset.s;$('jpass').focus()" data-s="${x.ssid.replace(/"/g,'&quot;')}"><span>${x.sec?'🔒 ':''}${x.ssid.replace(/</g,'&lt;')}</span><span class="lbl">${x.rssi} dBm · ch ${x.ch}</span></div>`).join('')||'<div>no networks</div>';}
+function join(){const s=$('jssid').value.trim(),p=$('jpass').value;if(!s)return toast('SSID?');
+  post('/api/wifi/join','ssid='+encodeURIComponent(s)+'&pass='+encodeURIComponent(p)).then(j=>{if(j&&j.ok)toast('joining '+s+' … the board may get a new IP');});}
+
+/* live data */
+function render(s){
+  const a=s.cm33,b=s.cm55,n=s.net,V=a.valid;
+  $('pUp').textContent='up '+fmtUp(s.up);
+  $('pNet').textContent=n.state==='connected'?`Wi-Fi ${n.ssid} · ${n.ip}`:(n.ap?`setup AP ${n.ap_ssid} · ${n.ap_ip}`:'Wi-Fi '+n.state);
+  $('pNet').className='pill '+(n.state==='connected'?'ok':'');
+  const alive=b.ready&&b.hb!==render.hb;render.hb=b.hb;$('pCm55').textContent='CM55 '+(b.ready?(alive?'running':'stalled'):'starting');
+  $('pCm55').className='pill '+(b.ready&&alive?'ok':'bad');
+  if(V&1){['ax','ay','az'].forEach((k,i)=>$(k).textContent=f(a.acc[i],2));['gx','gy','gz'].forEach((k,i)=>$(k).textContent=f(a.gyr[i],1));
+    $('pitch').textContent=f(a.pitch,1);$('roll').textContent=f(a.roll,1);$('it').textContent=f(a.imu_t,1);
+    $('board').style.transform=`rotateX(${-a.pitch}deg) rotateY(${a.roll}deg)`;cAcc.push(a.acc);}
+  if(V&2){$('head').textContent=f(a.head,0);$('needle').style.transform=`rotate(${-a.head}deg)`;
+    ['mx','my','mz'].forEach((k,i)=>$(k).textContent=f(a.mag[i],1));$('cal').textContent=a.cal?'calibrated ✓':'calibration: turn the board a full circle';}
+  if(V&8){$('t').textContent=f(a.t,1);$('rh').textContent=f(a.rh,0);}
+  if(V&4){$('pr').textContent=f(a.p,1);$('alt').textContent=f(a.alt,0);$('bt').textContent=f(a.bt,1);}
+  if(V&8)cEnv.push([a.t]);
+  if(V&16)a.pots.forEach((v,i)=>{$('pb'+(i+1)).style.width=(v/40.95)+'%';$('pv'+(i+1)).textContent=Math.round(v*1800/4095)+' mV';});
+  $('sw5').className='dot'+(a.sw5?' on':'');$('sw6').className='dot'+(a.sw6?' on':'');
+  [0,1].forEach(i=>$('led'+i).classList.toggle('on',!!a.led[i]));
+  $('heap').textContent=(a.heap/1024).toFixed(0)+' KB';$('heapmin').textContent=(a.heap_min/1024).toFixed(0)+' KB';
+  const BV=b.valid;
+  $('cb0').className='dot'+(b.b0?' on':'');$('cb1').className='dot'+(b.b1?' on':'');
+  $('slbar').style.width=(b.slider_t||b.slider?b.slider:0)+'%';$('slv').textContent=(BV&1)?b.slider:'';
+  $('capsw').innerHTML=(BV&1)&&b.proto?['SW1','SW2','SW3','SW4'].map((x,i)=>`<span class="sw"><i class="dot${(b.sw>>i)&1?' on':''}"></i>${x}</span>`).join(''):'';
+  $('capinfo').textContent=(BV&1)?(b.proto?'CapSense protocol 0x'+b.proto.toString(16).toUpperCase():'CapSense legacy frame (no SW1–SW4)'):'CapSense not answering (SW12 ON + restart)';
+  if(BV&2){$('pres').textContent=b.r_pres?'● presence':'○ no one';$('pres').className='pres'+(b.r_pres?' on':'');
+    $('rframes').textContent='frames '+b.r_frames;const m=Math.min(100,b.r_motion/400);$('rbar').style.width=m+'%';cRad.push([b.r_motion]);}
+  else $('pres').textContent='radar off';
+  if(BV&4){$('mic').textContent=f(b.mic,1);$('micpk').textContent='peak '+f(b.mic_pk,1);$('micbar').style.width=Math.max(0,(b.mic+90)/90*100)+'%';cMic.push([b.mic]);}
+  MODES.forEach((m,i)=>$('m'+i).classList.toggle('on',b.rgb_mode===i));
+  PAGES.forEach((p,i)=>$('pg'+i).classList.toggle('on',b.page===i));
+  $('fps').textContent=b.fps||'–';$('req').textContent=n.req;$('mac').textContent=n.mac||'–';
+  $('wssid').textContent=n.ssid||'(none)';$('wip').textContent=n.ip||'–';$('wrssi').textContent=n.state==='connected'?`${n.rssi} dBm / ${n.ch}`:'–';
+  $('wap').textContent=n.ap?`${n.ap_ssid} (${n.clients})`:'off';$('werr').textContent=n.err||'';
+  const m=s.mqtt;if(m){$('pMq').textContent='MQTT '+(MSTATE[m.state]||m.state);$('pMq').className='pill '+(m.state==='connected'?'ok':(m.state==='retrying'?'bad':''));}
+}
+/* MQTT */
+let mq=null;
+const MSTATE={off:'off','waiting-wifi':'waiting for Wi-Fi',connecting:'connecting…',connected:'connected',retrying:'retrying'};
+function mFill(j){mq=j;$('mHost').value=j.host;$('mPort').value=j.port;$('mTls').value=j.tls;$('mUser').value=j.user;
+  $('mPass').value='';$('mPass').placeholder=j.has_pass?'(unchanged)':'';$('mId').value=j.id;$('mBase').value=j.base;
+  $('mId').placeholder=j.client_id||'auto: cuee-e84-xxxxxx';$('mBase').placeholder=j.topic||'auto: cuee/e84-xxxxxx';
+  $('mInt').value=j.interval;$('mHa').checked=j.ha;$('mCmd').checked=j.cmd;$('mCaSt').textContent=j.custom_ca?'own CA loaded':'';mStatus(j);}
+function mStatus(j){const st=j.state;$('mstate').textContent=MSTATE[st]||st;$('mdot').className='dot'+(st==='connected'?' on':'');
+  $('mhost').textContent=j.host?` ${j.host}:${j.port}${j.tls?' · TLS':''}`:'';$('merr').textContent=st==='connected'?'':(j.err||'');
+  $('mtx').textContent=j.tx;$('mrx').textContent=j.rx;$('msince').textContent=st==='connected'?fmtUp(j.since_s):'–';
+  const b=j.topic;$('mtopics').innerHTML=b?`topics: <code>${esc(b)}/telemetry</code> <code>${esc(b)}/status</code> <code>${esc(b)}/vision</code> <code>${esc(b)}/cmd/…</code><br>`+
+    `try: <code>mosquitto_sub -h ${esc(j.host)} -p ${j.tls?j.port+' --capath /etc/ssl/certs':j.port} -t '${esc(b)}/#' -v</code>`:'';}
+function mPreset(h,port,tls,hint){if(h){$('mUser').value='';$('mPass').value='';}$('mHost').value=h;$('mHost').placeholder=hint||'';$('mPort').value=port;$('mTls').value=tls;
+  if(!h)$('mHost').focus();toast(h?'preset filled: press Save & connect':'fill in the host, then Save & connect');}
+async function mLoad(){try{mFill(await (await fetch('/api/mqtt',{cache:'no-store'})).json());}catch(e){}}
+async function mPoll(){try{const j=await (await fetch('/api/mqtt',{cache:'no-store'})).json();mq=j;mStatus(j);}catch(e){}}
+function mSave(en){const q={enable:en,host:$('mHost').value.trim(),port:$('mPort').value.trim(),tls:$('mTls').value,user:$('mUser').value.trim(),
+    id:$('mId').value.trim(),base:$('mBase').value.trim(),interval:$('mInt').value.trim(),ha:$('mHa').checked?1:0,cmd:$('mCmd').checked?1:0};
+  if($('mPass').value!=='')q.pass=$('mPass').value;else if(!q.user)q.pass='';
+  if(en&&!q.host)return toast('broker host?');
+  post('/api/mqtt',Object.entries(q).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')).then(j=>{if(j&&j.ok){toast(en?'connecting…':'MQTT off');setTimeout(mLoad,300);}});}
+async function mCaUp(){const t=$('mCa').value.trim();if(!t.includes('BEGIN CERTIFICATE'))return toast('paste a PEM certificate');
+  try{const j=await (await fetch('/api/mqtt/ca',{method:'POST',headers:{'Content-Type':'text/plain'},body:t+'\n'})).json();
+      toast(j.ok?'CA uploaded':(j.error||'error'));mLoad();}catch(e){toast('request failed');}}
+function mCaClr(){post('/api/mqtt/ca?clear=1').then(()=>{$('mCa').value='';mLoad();});}
+setInterval(mPoll,2000);mLoad();
+/* ---------- rules ---------- */
+let rules=[],rvars=[],rEdit=-1;
+const RLED=[['i=0&on=1','LED 1 on'],['i=0&on=0','LED 1 off'],['i=0&toggle=1','LED 1 toggle'],['i=1&on=1','LED 2 on'],['i=1&on=0','LED 2 off'],['i=1&toggle=1','LED 2 toggle']];
+const RRGB=[['mode=0','manual (off)'],['mode=1','pots bars'],['mode=2','compass'],['mode=3','radar meter'],['mode=4','sound meter'],['fill=1','all red'],['fill=2','all green'],['fill=4','all blue'],['clear=1','clear']];
+const RVIS=[['enable=1&mode=detect','start detection'],['enable=1&mode=classify','start classification'],['enable=0','stop camera']];
+const RACT={'':'— nothing —',led:'LED',rgb:'RGB matrix',toast:'message on LCD',page:'show LCD page',mqtt:'send MQTT event',vision:'camera / AI',compass:'calibrate compass',modbus:'Modbus write'};
+function rActUI(id,t,x){const el=$(id);let h=`<select onchange="rActUI('${id}',this.value,'')">`+Object.entries(RACT).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v}</option>`).join('')+'</select>';
+  const sel=(opts)=>`<select data-x>`+opts.map(([v,l])=>`<option value="${esc(v)}"${v===x?' selected':''}>${l}</option>`).join('')+'</select>';
+  if(t==='led')h+=sel(RLED);else if(t==='rgb')h+=sel(RRGB);else if(t==='vision')h+=sel(RVIS);
+  else if(t==='page')h+=sel(PAGES.map((p,i)=>[String(i),p]));
+  else if(t==='toast'||t==='mqtt')h+=`<input type="text" data-x maxlength="79" style="flex:1 1 160px" value="${esc(x||'')}" placeholder="text, e.g. Hot {temp_c} °C">`;
+  else if(t==='modbus')h+=`<input type="text" data-x maxlength="79" style="flex:1 1 160px" value="${esc(x||'slave=1&addr=0&value=1')}" placeholder="slave=1&addr=0x0101&value=2">`;
+  el.innerHTML=h;el.dataset.t=t;}
+function rActGet(id){const el=$(id),x=el.querySelector('[data-x]');return [el.dataset.t||'',x?x.value:''];}
+function rLine(r){const q={name:r.name,en:r.en?1:0,if:r.if,op:r.op,v:r.v,if2:r.if2||'',op2:r.if2?r.op2:'',v2:r.if2?r.v2:'',hold:r.hold,cool:r.cool,a1:r.a1,a1x:r.a1x,a2:r.a2,a2x:r.a2x,e1:r.e1,e1x:r.e1x};
+  return Object.entries(q).filter(([k,v])=>v!==''&&v!==undefined).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');}
+async function rSave(list,msg){try{const j=await (await fetch('/api/rules',{method:'POST',headers:{'Content-Type':'text/plain'},body:list.map(rLine).join('\n')})).json();
+  if(j.ok){toast(msg||'rules saved');rLoad();}else{toast(j.error||'error');$('rMsg').textContent=j.error||'';}}catch(e){toast('request failed');}}
+const OPS={gt:'>',lt:'<',ge:'≥',le:'≤',eq:'=',ne:'≠'};
+function rArg(t,x){const L={led:RLED,rgb:RRGB,vision:RVIS}[t];if(L){const o=L.find(o=>o[0]===x);return o?o[1]:x;}
+  if(t==='page')return PAGES[+x]||x;if(t==='toast'||t==='mqtt')return x?'"'+x+'"':'';return x;}
+function rDesc(r){const v=rvars.find(x=>x.n===r.if)||{l:r.if,u:''};const a=(t,x)=>t?(t==='led'||t==='rgb'||t==='vision'?rArg(t,x):RACT[t]+(x?' '+rArg(t,x):'')):'';
+  const v2=r.if2?(rvars.find(x=>x.n===r.if2)||{l:r.if2,u:''}):null;
+  return `${v.l} ${OPS[r.op]} ${r.v}${v.u?' '+v.u:''}${v2?' and '+v2.l+' '+OPS[r.op2]+' '+r.v2+(v2.u?' '+v2.u:''):''}${r.hold?' for '+r.hold+' s':''} → ${[a(r.a1,r.a1x),a(r.a2,r.a2x)].filter(Boolean).join(' + ')}${r.e1?' · then '+a(r.e1,r.e1x):''}`;}
+function rRender(){$('rlist').innerHTML=rules.length?rules.map((r,i)=>`<div class="rl ${r.active?'on':''} ${r.en?'':'off'}"><i class="dot${r.active?' on':''}"></i>
+  <div class="t"><b>${esc(r.name)}</b> <span class="lbl">${r.fires?('fired '+r.fires+'× · '+(r.ago_s>=0?fmtUp(r.ago_s)+' ago':'')):'not fired yet'}</span><small>${esc(rDesc(r))}</small></div>
+  <button class="btn chip" onclick="rToggle(${i})">${r.en?'Disable':'Enable'}</button><button class="btn chip" onclick="rEditStart(${i})">Edit</button><button class="btn chip" onclick="rDel(${i})">✕</button></div>`).join(''):'<div class="lbl" style="margin-top:8px">No rules yet — try an example above.</div>';}
+function rHintOf(sel,out){const v=rvars.find(x=>x.n===$(sel).value);$(out).textContent=v?('now: '+v.now+(v.u?' '+v.u:'')+(v.k==='text'?' (text: use = or ≠)':'')+(v.k==='bool'?' (1 = yes, 0 = no)':'')):'';}
+function rHint(){rHintOf('rVar','rNow');rHintOf('rVar2','rNow2');const on=!!$('rVar2').value;$('rOp2').disabled=$('rVal2').disabled=!on;}
+async function rLoad(){try{const j=await (await fetch('/api/rules',{cache:'no-store'})).json();rules=j.rules;rvars=j.vars;
+  if(!$('rVar').options.length){$('rVar').innerHTML=rvars.map(v=>`<option value="${v.n}">${esc(v.l)}</option>`).join('');
+    $('rVar2').innerHTML='<option value="">— only the first condition —</option>'+$('rVar').innerHTML;rActUI('rA1','led','i=0&on=1');rActUI('rA2','','');rActUI('rE1','','');}
+  rRender();rHint();}catch(e){}}
+function rForm(){const [a1,a1x]=rActGet('rA1'),[a2,a2x]=rActGet('rA2'),[e1,e1x]=rActGet('rE1');
+  return {name:$('rName').value.trim()||'rule '+(rules.length+1),en:true,if:$('rVar').value,op:$('rOp').value,v:$('rVal').value.trim(),
+          if2:$('rVar2').value,op2:$('rOp2').value,v2:$('rVal2').value.trim(),
+          hold:parseInt($('rHold').value)||0,cool:parseInt($('rCool').value)||0,a1,a1x,a2,a2x,e1,e1x};}
+function rFill(r){$('rName').value=r.name;$('rVar').value=r.if;$('rOp').value=r.op;$('rVal').value=r.v;
+  $('rVar2').value=r.if2||'';$('rOp2').value=r.op2||'gt';$('rVal2').value=r.v2||'';$('rHold').value=r.hold;$('rCool').value=r.cool;
+  rActUI('rA1',r.a1,r.a1x);rActUI('rA2',r.a2,r.a2x);rActUI('rE1',r.e1,r.e1x);rHint();}
+function rAdd(){const r=rForm();if(r.v===''||(r.if2&&r.v2==='')){toast('value?');return;}if(!r.a1&&!r.a2&&!r.e1){toast('choose an action');return;}
+  if(new TextEncoder().encode(r.name).length>23){toast('name: 23 bytes max (about 7 Thai letters)');return;}
+  const big=[r.a1x,r.a2x,r.e1x].find(x=>new TextEncoder().encode(x||'').length>79);if(big){toast('text too long: 79 bytes max (about 26 Thai letters)');return;}
+  const list=rules.slice();if(rEdit>=0){r.en=list[rEdit].en;list[rEdit]=r;}else list.push(r);rSave(list,rEdit>=0?'rule updated':'rule added');rCancel();}
+function rCancel(){rEdit=-1;$('rAddBtn').textContent='Add rule';$('rCancelBtn').style.display='none';$('rMsg').textContent='';}
+function rEditStart(i){rEdit=i;rFill(rules[i]);$('rAddBtn').textContent='Save changes';$('rCancelBtn').style.display='';}
+function rDel(i){if(!confirm('Delete rule "'+rules[i].name+'"?'))return;const l=rules.slice();l.splice(i,1);rSave(l,'rule deleted');}
+function rToggle(i){const l=rules.slice();l[i]=Object.assign({},l[i],{en:!l[i].en});rSave(l);}
+const REX=[
+ {name:'Too hot',if:'temp_c',op:'gt',v:'30',hold:5,cool:60,a1:'led',a1x:'i=0&on=1',a2:'toast',a2x:'ร้อน! {temp_c} °C',e1:'led',e1x:'i=0&on=0'},
+ {name:'Visitor',if:'radar_presence',op:'eq',v:'1',hold:1,cool:30,a1:'toast',a1x:'มีคนมา ({temp_c} °C)',a2:'mqtt',a2x:'presence detected',e1:'',e1x:''},
+ {name:'Person seen',if:'vision_top',op:'eq',v:'person',hold:0,cool:5,a1:'led',a1x:'i=1&on=1',a2:'',a2x:'',e1:'led',e1x:'i=1&on=0'},
+ {name:'Shake',if:'accel_g',op:'gt',v:'1.8',hold:0,cool:5,a1:'rgb',a1x:'mode=2',a2:'toast',a2x:'เขย่าแล้ว!',e1:'',e1x:''},
+ {name:'Evening',if:'hour',op:'eq',v:'18',hold:0,cool:3600,a1:'toast',a1x:'18:00 ได้เวลากลับบ้าน',a2:'',a2x:'',e1:'',e1x:''},
+ {name:'Loud',if:'sound_dbfs',op:'gt',v:'-20',hold:0,cool:2,a1:'led',a1x:'i=0&toggle=1',a2:'',a2x:'',e1:'',e1x:''},
+ {name:'Hot room in use',if:'temp_c',op:'gt',v:'30',if2:'radar_presence',op2:'eq',v2:'1',hold:10,cool:300,a1:'led',a1x:'i=1&on=1',a2:'mqtt',a2x:'hot {temp_c} C with people inside',e1:'led',e1x:'i=1&on=0'}];
+function rEx(i){rCancel();rFill(REX[i]);toast('example filled in: press Add rule');}
+setInterval(()=>{if(rEdit<0&&document.activeElement.tagName!=='INPUT')rLoad();},3000);rLoad();
+
+/* ---------- time & storage ---------- */
+(function(){const z=$('tTz');for(let m=-720;m<=840;m+=30){if(m%60&&![330,345,570,630,-210,270,390,525,765,-150].includes(m))continue;
+  const s=(m<0?'-':'+')+String(Math.floor(Math.abs(m)/60)).padStart(2,'0')+':'+String(Math.abs(m)%60).padStart(2,'0');
+  z.insertAdjacentHTML('beforeend',`<option value="${m}">UTC${s}${m===420?' Thailand':''}</option>`);}})();
+async function tsLoad(first){try{const t=await (await fetch('/api/time',{cache:'no-store'})).json();
+  $('tnow').textContent=t.local?t.local.replace('T',' ').slice(0,19):'–';$('tsync').textContent=t.synced?('ok, '+fmtUp(t.last_sync_s)+' ago'):'waiting…';
+  $('pTime').textContent=t.synced?t.local.slice(11,16):'time –';$('pTime').className='pill'+(t.synced?' ok':'');
+  if(first){$('tSrv').value=t.server;$('tTz').value=t.tz;}
+  const s=await (await fetch('/api/storage',{cache:'no-store'})).json();
+  $('sused').textContent=s.ready?((s.used_kb/1024).toFixed(1)+' / '+(s.total_kb/1024).toFixed(0)+' MB'):'–';
+  $('swr').textContent=s.writes+' / '+s.errors+(s.pending?(' · '+s.pending+' pending'):'');
+  $('sstat').textContent='volume: '+s.status;$('sfiles').textContent=s.files.length?('saved: '+s.files.map(f=>f.name.replace('.cfg','')).join(', ')):'nothing saved yet';}catch(e){}}
+function tSave(){post('/api/time','server='+encodeURIComponent($('tSrv').value.trim()||'pool.ntp.org')+'&tz='+$('tTz').value).then(j=>{if(j&&j.ok){toast('saved, syncing');setTimeout(tsLoad,1500);}});}
+setInterval(tsLoad,5000);tsLoad(true);
+function fmtUp(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${m}m`:`${m}m ${s%60}s`;}
+async function poll(){
+  if(!busy){busy=true;
+    try{const r=await fetch('/api/state',{cache:'no-store'});state=await r.json();render(state);fails=0;
+        $('pLink').textContent='live';$('pLink').className='pill ok';}
+    catch(e){if(++fails>2){$('pLink').textContent='offline';$('pLink').className='pill bad';}}
+    busy=false;}
+}
+/* vision */
+let vis=null,vBusy=false,vfBusy=false,vLast=0;
+const vOff=document.createElement('canvas');vOff.width=160;vOff.height=120;
+const VCOL=['#f0883e','#3fb950','#79c0ff','#ff7b72','#d2a8ff','#e3b341','#56d4dd','#ffffff'];
+const VMSG={off:'Press Start to open the camera',starting:'Starting camera…',no_camera:'Camera problem',error:'Vision error'};
+function vToggle(){post('/api/vision?enable='+(vis&&vis.state!=='off'?0:1)).then(vpoll);}
+function vOpt(bit){if(vis)post('/api/vision?opts='+(vis.opts^bit)).then(vpoll);}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function vdraw(){
+  const c=$('vcan'),g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,640,480);
+  if(vLast){g.imageSmoothingEnabled=true;g.drawImage(vOff,0,0,640,480);}
+  if(!vis||vis.state!=='running')return;
+  g.lineWidth=3;g.font='bold 18px system-ui,sans-serif';
+  if(vis.mode==='detect'){vis.det.forEach(d=>{const col=VCOL[d.cls%8],[x0,y0,x1,y1]=d.box.map(v=>v*2);
+      g.strokeStyle=col;g.strokeRect(x0,y0,x1-x0,y1-y0);const t=`${d.label} ${d.score}%`,w=g.measureText(t).width+8;
+      const ty=y0>=24?y0-24:y0,tx=Math.min(x0,640-w);g.fillStyle=col;g.fillRect(tx,ty,w,24);g.fillStyle='#111';g.fillText(t,tx+4,ty+18);});}
+  else{g.strokeStyle='#f0883e';g.strokeRect(80,0,480,480);
+    if(vis.top.length){const t=`${vis.top[0].label}  ${vis.top[0].prob}%`;g.font='bold 26px system-ui,sans-serif';
+      const w=g.measureText(t).width+16;g.fillStyle='#000a';g.fillRect(8,8,w,40);g.fillStyle='#fff';g.fillText(t,16,38);}}
+}
+function vrender(){
+  const v=vis,on=v.state!=='off';
+  $('vstart').textContent=on?'■ Stop':'▶ Start';$('vstart').classList.toggle('on',on);
+  $('vm0').classList.toggle('on',v.mode==='classify');$('vm1').classList.toggle('on',v.mode==='detect');
+  $('vm0').disabled=!v.cls_model;$('vm1').disabled=!v.det_model;
+  [1,2,4,8].forEach(b=>$('vo'+b).classList.toggle('on',!!(v.opts&b)));
+  if(document.activeElement!==$('vconf'))$('vconf').value=v.conf;$('vconfv').textContent=v.conf+'%';
+  $('vnpu').textContent=v.state==='running'?f(v.npu_ms,1):'–';$('vfps').textContent=v.state==='running'?f(v.fps,1):'–';
+  $('vcam').textContent=v.state==='running'?f(v.cam_fps,0):'–';
+  $('vmodel').textContent=v.model?`${v.model} · input ${v.input[0]}×${v.input[1]} · pre ${f(v.pre_ms,1)} ms · post ${f(v.post_ms,1)} ms · Vela est. ${f(v.est_ms,1)} ms`
+                                  :`models in firmware: ${v.cls_model||'–'} / ${v.det_model||'–'}`;
+  let m=VMSG[v.state]||'';if(v.state==='running'&&!v.inferences)m='Waiting for the first frame…';
+  if(v.state==='no_camera'||v.state==='error')m+='<br><span class="lbl">'+esc(v.detail)+'</span>';
+  $('vmsg').innerHTML=m;$('vmsg').style.display=m?'block':'none';
+  const rows=v.state!=='running'?[]:(v.mode==='detect'?v.det.map(d=>[d.label,d.score]):v.top.map(t=>[t.label,t.prob]));
+  $('vres').innerHTML=rows.map(([l,p])=>`<div><span><i style="width:${Math.max(2,p*0.6)}px"></i>${esc(l)}</span><b>${p}%</b></div>`).join('')
+    ||(v.state==='running'&&v.mode==='detect'?`<div class="lbl">nothing above ${v.conf}%</div>`:'');
+  vdraw();
+}
+async function vframe(){vfBusy=true;
+  try{const want=vis.frame_no,r=await fetch('/api/vision/frame',{cache:'no-store'});
+    if(r.ok){const px=new Uint16Array(await r.arrayBuffer());if(px.length===160*120){
+      const g=vOff.getContext('2d'),im=g.createImageData(160,120),d=im.data;
+      for(let i=0;i<px.length;i++){const p=px[i];d[i*4]=(p>>11)*255/31;d[i*4+1]=((p>>5)&63)*255/63;d[i*4+2]=(p&31)*255/31;d[i*4+3]=255;}
+      g.putImageData(im,0,0);vLast=want;vdraw();}}}catch(e){}
+  vfBusy=false;}
+async function vpoll(){if(vBusy)return;vBusy=true;
+  try{vis=await (await fetch('/api/vision',{cache:'no-store'})).json();vrender();
+      if(vis.state==='running'&&vis.frame_no&&vis.frame_no!==vLast&&!vfBusy)vframe();}catch(e){}
+  vBusy=false;}
+setInterval(vpoll,400);vpoll();
+
+function frame(){cAcc.draw();cEnv.draw();cRad.draw();cMic.draw();requestAnimationFrame(frame);}
+setInterval(poll,200);poll();requestAnimationFrame(frame);
+fetch('/api/info').then(r=>r.json()).then(i=>$('info').textContent=`${i.name} v${i.version} · built ${i.built} · ${i.cores}`).catch(()=>{});
+</script>
+<script src="ai_core.js"></script>
+<script src="ai_studio.js"></script>
+<script src="modbus_ui.js"></script>
+</body>
+</html>

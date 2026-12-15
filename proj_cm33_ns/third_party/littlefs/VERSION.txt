@@ -1,0 +1,2 @@
+adad0fbbcf5382c20978d07f94f9c13be9041c1b Mon Sep 29 15:10:55 2025 -0500
+littlefs v2.11.2 from https://github.com/littlefs-project/littlefs (BSD-3-Clause), unmodified

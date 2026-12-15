@@ -1,0 +1,85 @@
+{
+  "model": "yolov8n",
+  "task": "detect",
+  "slot": "det",
+  "input": [
+    256,
+    192
+  ],
+  "classes": 80,
+  "int8_tflite_bytes": 3377296,
+  "vela_bytes": 2904864,
+  "arena": 464896,
+  "input_quant": {
+    "scale": 0.003921568859368563,
+    "zp": -128
+  },
+  "outputs": [
+    {
+      "kind": "VISION_OUT_BOX",
+      "stride": 32,
+      "h": 6,
+      "w": 8,
+      "c": 64,
+      "scale": 0.07271755486726761,
+      "zp": -63
+    },
+    {
+      "kind": "VISION_OUT_CLS",
+      "stride": 8,
+      "h": 24,
+      "w": 32,
+      "c": 80,
+      "scale": 0.12819156050682068,
+      "zp": 116
+    },
+    {
+      "kind": "VISION_OUT_CLS",
+      "stride": 32,
+      "h": 6,
+      "w": 8,
+      "c": 80,
+      "scale": 0.21878093481063843,
+      "zp": 113
+    },
+    {
+      "kind": "VISION_OUT_CLS",
+      "stride": 16,
+      "h": 12,
+      "w": 16,
+      "c": 80,
+      "scale": 0.22478879988193512,
+      "zp": 114
+    },
+    {
+      "kind": "VISION_OUT_BOX",
+      "stride": 8,
+      "h": 24,
+      "w": 32,
+      "c": 64,
+      "scale": 0.1235366240143776,
+      "zp": -61
+    },
+    {
+      "kind": "VISION_OUT_BOX",
+      "stride": 16,
+      "h": 12,
+      "w": 16,
+      "c": 64,
+      "scale": 0.10079976171255112,
+      "zp": -44
+    }
+  ],
+  "vela": {
+    "vela_version": "4.2.0",
+    "infer_ms": 29.714105,
+    "sram_kib": 389.046875,
+    "flash_kib": 2834.9375,
+    "macs": 525723648.0,
+    "npu_cycles": 11885642.0,
+    "cpu_ops": 0.0,
+    "npu_ops": 255.0,
+    "total_ops": 255.0,
+    "cpu_op_types": []
+  }
+}

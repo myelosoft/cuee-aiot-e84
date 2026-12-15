@@ -1,0 +1,20 @@
+# tools/vision/pt2fw.py — tested on Linux x86_64, Python 3.13 (Dec 2026):
+#   ultralytics 8.4.226, torch 2.14.1 (CPU is enough), onnx 1.20.1, onnxslim 0.1.99,
+#   onnx2tf 2.6.9, tensorflow 2.22.0, tf_keras 2.22.0, ai-edge-litert 2.3.0,
+#   onnx_graphsurgeon 0.6.1, sng4onnx 2.0.1, numpy 2.2.6, pillow, opencv-python
+ultralytics>=8.3
+torch
+torchvision
+onnx>=1.17
+onnxslim
+onnx2tf>=2.6
+onnx_graphsurgeon
+sng4onnx
+tensorflow>=2.19
+tf_keras
+ai-edge-litert
+pillow
+# Vela 4.2.0 is what Infineon's ML tools pair with ml-tflite-micro 3.x.
+# If it clashes with the packages above, put it in its own venv and pass
+# --vela /path/to/that/venv/bin/vela
+ethos-u-vela==4.2.0

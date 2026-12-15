@@ -1,0 +1,46 @@
+name: Board test report / รายงานผลทดสอบบนบอร์ด
+description: You ran a PC-tested feature on a real board — thank you! / ลองฟีเจอร์ที่ยังทดสอบบน PC บนบอร์ดจริงแล้ว
+labels: [board-test]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        See what still needs a board run in [Testing and status](https://github.com/myelosoft/cuee-aiot-e84/blob/main/docs/en/14-testing-and-status.md#144-what-to-check-on-a-board-next).
+        ดูรายการที่ต้องตรวจใน [การทดสอบและสถานะ](https://github.com/myelosoft/cuee-aiot-e84/blob/main/docs/th/14-testing-and-status.md#144-สิ่งที่ต้องตรวจบนบอร์ดต่อ)
+  - type: input
+    id: version
+    attributes:
+      label: Firmware version / เวอร์ชันเฟิร์มแวร์
+      placeholder: "1.5.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: What did you test? / ทดสอบอะไรบ้าง
+      options:
+        - label: MQTT (plain / TLS / Home Assistant)
+        - label: Flash storage + XIP guard (settings survive a power cycle)
+        - label: NTP clock
+        - label: Automation rules
+        - label: Thai text on the LCD
+        - label: Edge AI (record / train / deploy / live)
+        - label: Modbus RTU (RS-485, echo, XY-MD02 or other device)
+        - label: Vision
+        - label: Other
+  - type: dropdown
+    id: result
+    attributes:
+      label: Overall result / ผลรวม
+      options: [Works as documented, Works with problems, Does not work]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Details, measurements, photos / รายละเอียด ค่าที่วัดได้ ภาพ
+  - type: textarea
+    id: log
+    attributes:
+      label: Serial log from boot / serial log ตั้งแต่บูต
+      render: text

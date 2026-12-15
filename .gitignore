@@ -1,0 +1,34 @@
+# ModusToolbox build output and fetched libraries
+build/
+*/build/
+libs/
+*/libs/
+mtb_shared/
+dist/
+*.o
+*.d
+*.elf
+*.hex
+*.map
+*.bin
+
+# IDE and OS files
+.vscode/
+.idea/
+.settings/
+.project
+.cproject
+.DS_Store
+Thumbs.db
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# Local secrets you might create while testing
+*.pem
+*.key
+secrets.*

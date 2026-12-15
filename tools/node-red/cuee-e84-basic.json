@@ -1,0 +1,654 @@
+[
+  {
+    "id": "t0001",
+    "type": "tab",
+    "label": "CUEE E84 - basic",
+    "disabled": false,
+    "info": "Core nodes only. Edit the broker node, deploy, and watch the debug sidebar.\nTopics: cuee/+/telemetry, status, event, reply/#; commands go to <base>/cmd/<name>.\nEnable remote commands on the board (MQTT card, 'commands') for the action flows.",
+    "env": []
+  },
+  {
+    "id": "c0029",
+    "type": "comment",
+    "z": "t0001",
+    "name": "1. Edit 'MQTT broker (edit me)' to the broker your board uses, then Deploy",
+    "info": "Board MQTT card -> host/port. Topics assume the default base cuee/<id>.",
+    "x": 170,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "i0013",
+    "type": "mqtt in",
+    "z": "t0001",
+    "name": "telemetry",
+    "topic": "cuee/+/telemetry",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b0002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 200,
+    "wires": [
+      [
+        "f0006",
+        "d0005",
+        "f0007",
+        "f0008",
+        "f0009",
+        "f0012"
+      ]
+    ]
+  },
+  {
+    "id": "d0005",
+    "type": "debug",
+    "z": "t0001",
+    "name": "telemetry",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 700,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "f0006",
+    "type": "function",
+    "z": "t0001",
+    "name": "remember board",
+    "func": "// \"cuee/e84-1a2b3c/telemetry\" -> \"cuee/e84-1a2b3c\"\nconst base = msg.topic.replace(/\\/[^/]+$/, '');\nflow.set('base', base);\nglobal.set('cuee_base', base);\nnode.status({fill: 'green', shape: 'dot', text: base});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f0007",
+    "type": "function",
+    "z": "t0001",
+    "name": "presence -> LCD toast",
+    "func": "// rising edge of radar_presence -> a Thai toast on the LCD\nconst p = msg.payload.radar_presence === 1 || msg.payload.radar_presence === true;\nconst was = context.get('was') || false;\ncontext.set('was', p);\nif (!p || was) return null;\nconst t = msg.payload.temp_c;\nconst extra = (typeof t === 'number') ? ' (' + t.toFixed(1) + ' °C)' : '';\nreturn {cmd: 'lcd', payload: {toast: 'มีคนเข้ามาในห้อง' + extra}};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 200,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "f0008",
+    "type": "function",
+    "z": "t0001",
+    "name": "person seen -> LED 1",
+    "func": "// the vision model sees a person (score in %) -> LED 1 on, else off\nconst on = msg.payload.vision_top === 'person' && msg.payload.vision_score >= 60;\nif (context.get('on') === on) return null;      // only on change\ncontext.set('on', on);\nreturn {cmd: 'led', payload: {i: 0, on: on ? 1 : 0}};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 260,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "f0009",
+    "type": "function",
+    "z": "t0001",
+    "name": "too hot -> toast",
+    "func": "// over 32 °C -> toast once; back below 31 °C re-arms (hysteresis)\nconst t = msg.payload.temp_c;\nif (typeof t !== 'number') return null;\nlet armed = context.get('armed');\nif (armed === undefined) armed = true;\nif (armed && t > 32) {\n    context.set('armed', false);\n    return {cmd: 'lcd', payload: {toast: 'ร้อนเกินไป ' + t.toFixed(1) + ' °C'}};\n}\nif (!armed && t < 31) context.set('armed', true);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 320,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "f0012",
+    "type": "function",
+    "z": "t0001",
+    "name": "pick columns",
+    "func": "// one row per telemetry message; enable the file node to start logging\nconst t = msg.payload;\nmsg.columns = 'time,temp_c,humidity_pct,pressure_hpa,heading_deg,sound_dbfs,radar_presence,vision_top,vision_score';\nmsg.payload = {\n    time: t.time || new Date().toISOString(), temp_c: t.temp_c, humidity_pct: t.humidity_pct,\n    pressure_hpa: t.pressure_hpa, heading_deg: t.heading_deg, sound_dbfs: t.sound_dbfs,\n    radar_presence: t.radar_presence, vision_top: t.vision_top, vision_score: t.vision_score\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 700,
+    "y": 400,
+    "wires": [
+      [
+        "v0010"
+      ]
+    ]
+  },
+  {
+    "id": "v0010",
+    "type": "csv",
+    "z": "t0001",
+    "name": "to CSV row",
+    "spec": "rfc",
+    "sep": ",",
+    "hdrin": "",
+    "hdrout": "once",
+    "multi": "one",
+    "ret": "\\n",
+    "temp": "",
+    "skip": "0",
+    "strings": true,
+    "include_empty_strings": "",
+    "include_null_values": "",
+    "x": 910,
+    "y": 400,
+    "wires": [
+      [
+        "w0011"
+      ]
+    ]
+  },
+  {
+    "id": "w0011",
+    "type": "file",
+    "z": "t0001",
+    "name": "append cuee-e84-log.csv",
+    "filename": "cuee-e84-log.csv",
+    "filenameType": "str",
+    "appendNewline": false,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "d": true,
+    "x": 1140,
+    "y": 400,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f0004",
+    "type": "function",
+    "z": "t0001",
+    "name": "add board topic",
+    "func": "// msg.cmd = \"led\", \"lcd\", \"rgb\", \"vision\", \"compass/reset\" ...\n// msg.payload = an object (sent as JSON) or \"a=1&b=2\"\nconst base = flow.get('base') || global.get('cuee_base');\nif (!base) {\n    node.warn('No board seen yet: wait for the first telemetry message.');\n    node.status({fill: 'red', shape: 'ring', text: 'no board yet'});\n    return null;\n}\nmsg.topic = base + '/cmd/' + msg.cmd;\nnode.status({fill: 'green', shape: 'dot', text: msg.cmd});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 300,
+    "wires": [
+      [
+        "o0003"
+      ]
+    ]
+  },
+  {
+    "id": "o0003",
+    "type": "mqtt out",
+    "z": "t0001",
+    "name": "to the board",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "b0002",
+    "x": 1110,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "c0030",
+    "type": "comment",
+    "z": "t0001",
+    "name": "Data logging (enable the file node)",
+    "info": "Writes into the Node-RED working dir.",
+    "x": 920,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "i0015",
+    "type": "mqtt in",
+    "z": "t0001",
+    "name": "status",
+    "topic": "cuee/+/status",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "b0002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 500,
+    "wires": [
+      [
+        "d0014"
+      ]
+    ]
+  },
+  {
+    "id": "d0014",
+    "type": "debug",
+    "z": "t0001",
+    "name": "online / offline",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 420,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "i0017",
+    "type": "mqtt in",
+    "z": "t0001",
+    "name": "rule events",
+    "topic": "cuee/+/event",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b0002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 560,
+    "wires": [
+      [
+        "d0016"
+      ]
+    ]
+  },
+  {
+    "id": "d0016",
+    "type": "debug",
+    "z": "t0001",
+    "name": "rule events (from the board)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 420,
+    "y": 560,
+    "wires": []
+  },
+  {
+    "id": "i0021",
+    "type": "mqtt in",
+    "z": "t0001",
+    "name": "replies",
+    "topic": "cuee/+/reply/#",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b0002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 620,
+    "wires": [
+      [
+        "d0020"
+      ]
+    ]
+  },
+  {
+    "id": "d0020",
+    "type": "debug",
+    "z": "t0001",
+    "name": "command replies",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "true",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 420,
+    "y": 620,
+    "wires": []
+  },
+  {
+    "id": "i0019",
+    "type": "mqtt in",
+    "z": "t0001",
+    "name": "AI results",
+    "topic": "cuee/+/ai",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b0002",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 680,
+    "wires": [
+      [
+        "d0018"
+      ]
+    ]
+  },
+  {
+    "id": "d0018",
+    "type": "debug",
+    "z": "t0001",
+    "name": "on-board AI result changed",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 420,
+    "y": 680,
+    "wires": []
+  },
+  {
+    "id": "c0031",
+    "type": "comment",
+    "z": "t0001",
+    "name": "Click to send a command to the board",
+    "info": "",
+    "x": 640,
+    "y": 660,
+    "wires": []
+  },
+  {
+    "id": "j0022",
+    "type": "inject",
+    "z": "t0001",
+    "name": "LED 1 toggle",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "cmd",
+        "v": "led",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"i\": 0, \"toggle\": 1}",
+    "payloadType": "json",
+    "x": 640,
+    "y": 700,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "j0023",
+    "type": "inject",
+    "z": "t0001",
+    "name": "LCD toast (Thai)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "cmd",
+        "v": "lcd",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"toast\": \"สวัสดีจาก Node-RED\"}",
+    "payloadType": "json",
+    "x": 640,
+    "y": 740,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "j0024",
+    "type": "inject",
+    "z": "t0001",
+    "name": "LCD: Vision page",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "cmd",
+        "v": "lcd",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"page\": 5}",
+    "payloadType": "json",
+    "x": 640,
+    "y": 780,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "j0025",
+    "type": "inject",
+    "z": "t0001",
+    "name": "RGB matrix: radar mode",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "cmd",
+        "v": "rgb",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"mode\": 3}",
+    "payloadType": "json",
+    "x": 640,
+    "y": 820,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "j0026",
+    "type": "inject",
+    "z": "t0001",
+    "name": "Vision: detect people",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "cmd",
+        "v": "vision",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"enable\": 1, \"mode\": \"detect\"}",
+    "payloadType": "json",
+    "x": 640,
+    "y": 860,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "j0027",
+    "type": "inject",
+    "z": "t0001",
+    "name": "Compass: recalibrate",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "cmd",
+        "v": "compass/reset",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"go\": 1}",
+    "payloadType": "json",
+    "x": 640,
+    "y": 900,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "j0028",
+    "type": "inject",
+    "z": "t0001",
+    "name": "18:00 every day: LED 2 on",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "cmd",
+        "v": "led",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "00 18 * * *",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"i\": 1, \"on\": 1}",
+    "payloadType": "json",
+    "x": 640,
+    "y": 940,
+    "wires": [
+      [
+        "f0004"
+      ]
+    ]
+  },
+  {
+    "id": "b0002",
+    "type": "mqtt-broker",
+    "name": "MQTT broker (edit me)",
+    "broker": "test.mosquitto.org",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]

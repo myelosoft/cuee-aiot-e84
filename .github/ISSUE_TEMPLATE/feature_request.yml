@@ -1,0 +1,20 @@
+name: Feature request / ขอฟีเจอร์
+description: An idea for the firmware, the web page, the tools or the docs. / ไอเดียสำหรับเฟิร์มแวร์ หน้าเว็บ เครื่องมือ หรือเอกสาร
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do? / อยากทำอะไร
+      description: Describe the use (class, lab, project), not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work? / คิดว่าควรทำงานอย่างไร
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware involved / ฮาร์ดแวร์ที่เกี่ยวข้อง
+      placeholder: "e.g. BME280 on the Arduino header, OPTIGA Trust M on mikroBUS"

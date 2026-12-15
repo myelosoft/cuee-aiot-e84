@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this firmware in teaching or research, please cite it as below."
+title: "AIoT PSoC Edge E84 by NKR ESID CUEE: open firmware for the TESAIoT Development Kit"
+type: software
+version: 1.5.0
+date-released: 2026-12-15
+license: Apache-2.0
+repository-code: "https://github.com/myelosoft/cuee-aiot-e84"
+authors:
+  - family-names: Kasamsumran
+    given-names: Natthakorn
+    affiliation: "Embedded Systems and IC Design (ESID) Research Laboratory, Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University"
+keywords:
+  - PSoC Edge E84
+  - TESAIoT
+  - Edge AI
+  - TinyML
+  - Ethos-U55
+  - IoT
+  - MQTT
+  - Modbus
+  - FreeRTOS
+  - embedded systems education

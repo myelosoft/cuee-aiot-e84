@@ -1,0 +1,1221 @@
+[
+  {
+    "id": "t0032",
+    "type": "tab",
+    "label": "CUEE E84 - dashboard",
+    "disabled": false,
+    "info": "Needs @flowfuse/node-red-dashboard (Manage palette -> Install).\nOpen http://<node-red>:1880/dashboard after deploying.",
+    "env": []
+  },
+  {
+    "id": "c0076",
+    "type": "comment",
+    "z": "t0032",
+    "name": "Edit 'MQTT broker (edit me)', Deploy, open /dashboard",
+    "info": "If you also imported the basic flow, both use the same broker node name; that is fine.",
+    "x": 190,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "i0073",
+    "type": "mqtt in",
+    "z": "t0032",
+    "name": "telemetry",
+    "topic": "cuee/+/telemetry",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b0033",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 260,
+    "wires": [
+      [
+        "f0072",
+        "f0061"
+      ]
+    ]
+  },
+  {
+    "id": "f0072",
+    "type": "function",
+    "z": "t0032",
+    "name": "remember board",
+    "func": "// \"cuee/e84-1a2b3c/telemetry\" -> \"cuee/e84-1a2b3c\"\nconst base = msg.topic.replace(/\\/[^/]+$/, '');\nflow.set('base', base);\nglobal.set('cuee_base', base);\nnode.status({fill: 'green', shape: 'dot', text: base});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 220,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f0061",
+    "type": "function",
+    "z": "t0032",
+    "name": "split telemetry",
+    "func": "// one output per widget (see the wires); null = leave as is\nconst t = msg.payload;\nconst n = (v, d) => (typeof v === 'number') ? Number(v.toFixed(d)) : null;\nconst m = (p) => (p === null) ? null : {payload: p};\nconst chart = [];\nif (typeof t.temp_c === 'number') chart.push({topic: 'Temperature °C', payload: n(t.temp_c, 1)});\nif (typeof t.humidity_pct === 'number') chart.push({topic: 'Humidity %', payload: n(t.humidity_pct, 1)});\nlet vis = t.vision_top ? (t.vision_top + ' ' + t.vision_score + '%') : '-';\nif (typeof t.vision_objects === 'number' && t.vision_objects > 0) vis += ' (' + t.vision_objects + ' objects)';\nconst pres = (t.radar_presence === null || t.radar_presence === undefined) ? 'no radar'\n           : (t.radar_presence ? 'someone is here' : 'empty') + ' - motion ' + t.radar_motion;\nconst up = Math.floor((t.uptime_s || 0) / 3600) + ' h ' + Math.floor(((t.uptime_s || 0) % 3600) / 60) + ' min';\nreturn [\n    m(n(t.temp_c, 1)), m(n(t.humidity_pct, 0)), m(n(t.pressure_hpa, 1)), chart,\n    m(n(t.heading_deg, 0)), m(n(t.pitch_deg, 0) + '° / ' + n(t.roll_deg, 0) + '°'),\n    {payload: pres}, {payload: vis}, m(n(t.sound_dbfs, 0)),\n    Array.isArray(t.led) ? {payload: !!t.led[0]} : null,\n    Array.isArray(t.led) ? {payload: !!t.led[1]} : null,\n    (typeof t.rgb_mode === 'number') ? {payload: t.rgb_mode} : null,\n    {payload: (flow.get('base') || '?') + (t.time ? ' - ' + t.time : '')},\n    {payload: up},\n    ...['motion', 'sound', 'radar'].map((s) => ({payload: (t['ai_' + s] == null) ? 'no model'\n        : t['ai_' + s] + ' (' + t['ai_' + s + '_score'] + '%)'})),\n    {payload: t.mb ? Object.entries(t.mb).map(([k, v]) => k + ' ' + (v === null ? '–' : v)).join(' · ') : 'off'}\n];",
+    "outputs": 18,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 300,
+    "wires": [
+      [
+        "u0043"
+      ],
+      [
+        "u0044"
+      ],
+      [
+        "u0045"
+      ],
+      [
+        "u0046"
+      ],
+      [
+        "u0047"
+      ],
+      [
+        "u0048"
+      ],
+      [
+        "u0049"
+      ],
+      [
+        "u0050"
+      ],
+      [
+        "u0051"
+      ],
+      [
+        "u0052"
+      ],
+      [
+        "u0053"
+      ],
+      [
+        "u0054"
+      ],
+      [
+        "u0055"
+      ],
+      [
+        "u0056"
+      ],
+      [
+        "u0057"
+      ],
+      [
+        "u0058"
+      ],
+      [
+        "u0059"
+      ],
+      [
+        "u0060"
+      ]
+    ]
+  },
+  {
+    "id": "u0043",
+    "type": "ui-gauge",
+    "z": "t0032",
+    "group": "ug0037",
+    "order": 1,
+    "width": "3",
+    "height": "3",
+    "className": "",
+    "x": 760,
+    "y": 60,
+    "wires": [],
+    "name": "Temperature",
+    "value": "payload",
+    "valueType": "msg",
+    "gtype": "gauge-34",
+    "gstyle": "rounded",
+    "title": "Temperature",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#5cd3ff"
+      },
+      {
+        "from": "18",
+        "color": "#5cd65c"
+      },
+      {
+        "from": "30",
+        "color": "#f7883a"
+      },
+      {
+        "from": "35",
+        "color": "#ea5353"
+      }
+    ],
+    "min": 0,
+    "max": 50,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false
+  },
+  {
+    "id": "u0044",
+    "type": "ui-gauge",
+    "z": "t0032",
+    "group": "ug0037",
+    "order": 2,
+    "width": "3",
+    "height": "3",
+    "className": "",
+    "x": 760,
+    "y": 100,
+    "wires": [],
+    "name": "Humidity",
+    "value": "payload",
+    "valueType": "msg",
+    "gtype": "gauge-34",
+    "gstyle": "rounded",
+    "title": "Humidity",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#f7883a"
+      },
+      {
+        "from": "30",
+        "color": "#5cd65c"
+      },
+      {
+        "from": "70",
+        "color": "#5cd3ff"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false
+  },
+  {
+    "id": "u0045",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0037",
+    "order": 3,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 140,
+    "wires": [],
+    "name": "Pressure (hPa)",
+    "label": "Pressure (hPa)",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0046",
+    "type": "ui-chart",
+    "z": "t0032",
+    "group": "ug0037",
+    "order": 4,
+    "width": "6",
+    "height": "6",
+    "className": "",
+    "x": 760,
+    "y": 180,
+    "wires": [],
+    "name": "history",
+    "label": "Last hour",
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "false",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "",
+    "colors": [
+      "#f7883a",
+      "#5cd3ff",
+      "#5cd65c",
+      "#ea5353",
+      "#a77bf3",
+      "#ffd166",
+      "#06d6a0",
+      "#ef476f",
+      "#118ab2"
+    ],
+    "textColor": [
+      "#aaaaaa"
+    ],
+    "textColorDefault": false,
+    "gridColor": [
+      "#2e333c"
+    ],
+    "gridColorDefault": false,
+    "interpolation": "smooth"
+  },
+  {
+    "id": "u0047",
+    "type": "ui-gauge",
+    "z": "t0032",
+    "group": "ug0038",
+    "order": 1,
+    "width": "3",
+    "height": "3",
+    "className": "",
+    "x": 760,
+    "y": 240,
+    "wires": [],
+    "name": "Heading",
+    "value": "payload",
+    "valueType": "msg",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Heading",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#f7883a"
+      }
+    ],
+    "min": 0,
+    "max": 360,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false
+  },
+  {
+    "id": "u0048",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0038",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 280,
+    "wires": [],
+    "name": "Pitch / roll",
+    "label": "Pitch / roll",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0049",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0039",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 320,
+    "wires": [],
+    "name": "Radar",
+    "label": "Radar",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0050",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0039",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 360,
+    "wires": [],
+    "name": "Camera sees",
+    "label": "Camera sees",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0051",
+    "type": "ui-gauge",
+    "z": "t0032",
+    "group": "ug0039",
+    "order": 3,
+    "width": "3",
+    "height": "3",
+    "className": "",
+    "x": 760,
+    "y": 400,
+    "wires": [],
+    "name": "Sound",
+    "value": "payload",
+    "valueType": "msg",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Sound",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "dBFS",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "-90",
+        "color": "#5cd65c"
+      },
+      {
+        "from": "-30",
+        "color": "#f7883a"
+      },
+      {
+        "from": "-10",
+        "color": "#ea5353"
+      }
+    ],
+    "min": -90,
+    "max": 0,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false
+  },
+  {
+    "id": "u0052",
+    "type": "ui-switch",
+    "z": "t0032",
+    "group": "ug0040",
+    "order": 1,
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 440,
+    "wires": [
+      [
+        "f0064"
+      ]
+    ],
+    "name": "LED 1",
+    "label": "LED 1",
+    "passthru": false,
+    "decouple": "false",
+    "topic": "led0",
+    "topicType": "str",
+    "style": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "true",
+    "onvalueType": "bool",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "false",
+    "offvalueType": "bool",
+    "officon": "",
+    "offcolor": ""
+  },
+  {
+    "id": "u0053",
+    "type": "ui-switch",
+    "z": "t0032",
+    "group": "ug0040",
+    "order": 2,
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 480,
+    "wires": [
+      [
+        "f0064"
+      ]
+    ],
+    "name": "LED 2",
+    "label": "LED 2",
+    "passthru": false,
+    "decouple": "false",
+    "topic": "led1",
+    "topicType": "str",
+    "style": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "true",
+    "onvalueType": "bool",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "false",
+    "offvalueType": "bool",
+    "officon": "",
+    "offcolor": ""
+  },
+  {
+    "id": "u0054",
+    "type": "ui-dropdown",
+    "z": "t0032",
+    "group": "ug0040",
+    "order": 3,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 520,
+    "wires": [
+      [
+        "f0064"
+      ]
+    ],
+    "name": "RGB matrix",
+    "label": "RGB matrix",
+    "tooltip": "",
+    "passthru": false,
+    "multiple": false,
+    "chips": false,
+    "clearable": false,
+    "options": [
+      {
+        "label": "Manual",
+        "value": 0,
+        "type": "num"
+      },
+      {
+        "label": "Pots",
+        "value": 1,
+        "type": "num"
+      },
+      {
+        "label": "Compass",
+        "value": 2,
+        "type": "num"
+      },
+      {
+        "label": "Radar",
+        "value": 3,
+        "type": "num"
+      },
+      {
+        "label": "Sound",
+        "value": 4,
+        "type": "num"
+      }
+    ],
+    "payload": "",
+    "topic": "rgb",
+    "topicType": "str",
+    "typeIsComboBox": true,
+    "msgTrigger": "onChange"
+  },
+  {
+    "id": "u0055",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0041",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 560,
+    "wires": [],
+    "name": "Board",
+    "label": "Board",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0056",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0041",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 600,
+    "wires": [],
+    "name": "Uptime",
+    "label": "Uptime",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0057",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0042",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 630,
+    "wires": [],
+    "name": "Motion",
+    "label": "Motion",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0058",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0042",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 650,
+    "wires": [],
+    "name": "Sound",
+    "label": "Sound",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0059",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0042",
+    "order": 3,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 670,
+    "wires": [],
+    "name": "Radar",
+    "label": "Radar",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "u0060",
+    "type": "ui-text",
+    "z": "t0032",
+    "group": "ug0041",
+    "order": 3,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 690,
+    "wires": [],
+    "name": "Modbus",
+    "label": "Modbus",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "value": "payload",
+    "valueType": "msg"
+  },
+  {
+    "id": "f0064",
+    "type": "function",
+    "z": "t0032",
+    "name": "control -> command",
+    "func": "// widgets -> board commands\nif (msg.topic === 'led0' || msg.topic === 'led1') {\n    return {cmd: 'led', payload: {i: msg.topic === 'led0' ? 0 : 1, on: msg.payload ? 1 : 0}};\n}\nif (msg.topic === 'rgb') return {cmd: 'rgb', payload: {mode: msg.payload}};\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1000,
+    "y": 480,
+    "wires": [
+      [
+        "f0063"
+      ]
+    ]
+  },
+  {
+    "id": "u0065",
+    "type": "ui-text-input",
+    "z": "t0032",
+    "group": "ug0040",
+    "order": 4,
+    "width": "6",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 660,
+    "wires": [
+      [
+        "f0068"
+      ]
+    ],
+    "name": "toast",
+    "label": "Message on the LCD",
+    "topic": "lcd",
+    "topicType": "str",
+    "mode": "text",
+    "tooltip": "",
+    "delay": 300,
+    "passthru": false,
+    "sendOnDelay": false,
+    "sendOnBlur": false,
+    "sendOnEnter": true,
+    "clearable": true,
+    "sendOnClear": false,
+    "icon": "message-text",
+    "iconPosition": "left",
+    "iconInnerPosition": "inside"
+  },
+  {
+    "id": "u0066",
+    "type": "ui-button",
+    "z": "t0032",
+    "group": "ug0040",
+    "order": 5,
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 700,
+    "wires": [
+      [
+        "f0068"
+      ]
+    ],
+    "name": "calibrate",
+    "label": "Calibrate compass",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "compass",
+    "iconPosition": "left",
+    "payload": "{\"go\":1}",
+    "payloadType": "json",
+    "topic": "compass/reset",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str"
+  },
+  {
+    "id": "u0067",
+    "type": "ui-button",
+    "z": "t0032",
+    "group": "ug0040",
+    "order": 6,
+    "width": "3",
+    "height": "1",
+    "className": "",
+    "x": 760,
+    "y": 740,
+    "wires": [
+      [
+        "f0068"
+      ]
+    ],
+    "name": "detect",
+    "label": "Detect people",
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "icon": "eye",
+    "iconPosition": "left",
+    "payload": "{\"enable\":1,\"mode\":\"detect\"}",
+    "payloadType": "json",
+    "topic": "vision",
+    "topicType": "str",
+    "buttonColor": "",
+    "textColor": "",
+    "iconColor": "",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str"
+  },
+  {
+    "id": "f0068",
+    "type": "function",
+    "z": "t0032",
+    "name": "text / buttons -> command",
+    "func": "if (msg.topic === 'lcd') {\n    if (!msg.payload) return null;\n    return {cmd: 'lcd', payload: {toast: String(msg.payload).slice(0, 120)}};\n}\nreturn {cmd: msg.topic, payload: msg.payload};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1000,
+    "y": 700,
+    "wires": [
+      [
+        "f0063"
+      ]
+    ]
+  },
+  {
+    "id": "f0063",
+    "type": "function",
+    "z": "t0032",
+    "name": "add board topic",
+    "func": "// msg.cmd = \"led\", \"lcd\", \"rgb\", \"vision\", \"compass/reset\" ...\n// msg.payload = an object (sent as JSON) or \"a=1&b=2\"\nconst base = flow.get('base') || global.get('cuee_base');\nif (!base) {\n    node.warn('No board seen yet: wait for the first telemetry message.');\n    node.status({fill: 'red', shape: 'ring', text: 'no board yet'});\n    return null;\n}\nmsg.topic = base + '/cmd/' + msg.cmd;\nnode.status({fill: 'green', shape: 'dot', text: msg.cmd});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1140,
+    "y": 760,
+    "wires": [
+      [
+        "o0062"
+      ]
+    ]
+  },
+  {
+    "id": "o0062",
+    "type": "mqtt out",
+    "z": "t0032",
+    "name": "to the board",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "b0033",
+    "x": 1340,
+    "y": 760,
+    "wires": []
+  },
+  {
+    "id": "i0074",
+    "type": "mqtt in",
+    "z": "t0032",
+    "name": "rule events",
+    "topic": "cuee/+/event",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b0033",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 820,
+    "wires": [
+      [
+        "f0070"
+      ]
+    ]
+  },
+  {
+    "id": "f0070",
+    "type": "function",
+    "z": "t0032",
+    "name": "event -> popup",
+    "func": "const e = msg.payload || {};\nreturn {payload: (e.rule ? e.rule + ': ' : '') + (e.text || '')};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 820,
+    "wires": [
+      [
+        "u0069"
+      ]
+    ]
+  },
+  {
+    "id": "i0075",
+    "type": "mqtt in",
+    "z": "t0032",
+    "name": "status",
+    "topic": "cuee/+/status",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "b0033",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 880,
+    "wires": [
+      [
+        "f0071"
+      ]
+    ]
+  },
+  {
+    "id": "f0071",
+    "type": "function",
+    "z": "t0032",
+    "name": "status -> popup",
+    "func": "const was = context.get('s');\ncontext.set('s', msg.payload);\nif (was === msg.payload) return null;\nreturn {payload: 'Board ' + msg.payload};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 880,
+    "wires": [
+      [
+        "u0069"
+      ]
+    ]
+  },
+  {
+    "id": "u0069",
+    "type": "ui-notification",
+    "z": "t0032",
+    "ui": "ub0034",
+    "position": "top right",
+    "colorDefault": false,
+    "color": "#f7883a",
+    "displayTime": "5",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "Close",
+    "allowConfirm": false,
+    "confirmText": "Confirm",
+    "showInput": false,
+    "inputType": "text",
+    "inputLabel": "",
+    "raw": false,
+    "className": "",
+    "name": "rule events",
+    "x": 760,
+    "y": 820,
+    "wires": []
+  },
+  {
+    "id": "b0033",
+    "type": "mqtt-broker",
+    "name": "MQTT broker (edit me)",
+    "broker": "test.mosquitto.org",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ub0034",
+    "type": "ui-base",
+    "name": "CUEE E84",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "uh0035",
+    "type": "ui-theme",
+    "name": "CUEE orange",
+    "colors": {
+      "surface": "#1b1e24",
+      "primary": "#f7883a",
+      "bgPage": "#111318",
+      "groupBg": "#1b1e24",
+      "groupOutline": "#2e333c"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "8px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "up0036",
+    "type": "ui-page",
+    "name": "AIoT PSoC Edge E84",
+    "ui": "ub0034",
+    "path": "/e84",
+    "icon": "chip",
+    "layout": "grid",
+    "theme": "uh0035",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "ug0037",
+    "type": "ui-group",
+    "name": "Environment",
+    "page": "up0036",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "ug0038",
+    "type": "ui-group",
+    "name": "Motion",
+    "page": "up0036",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "ug0039",
+    "type": "ui-group",
+    "name": "Presence & vision",
+    "page": "up0036",
+    "width": "6",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "ug0040",
+    "type": "ui-group",
+    "name": "Control",
+    "page": "up0036",
+    "width": "6",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "ug0041",
+    "type": "ui-group",
+    "name": "Board",
+    "page": "up0036",
+    "width": "6",
+    "height": "1",
+    "order": 5,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "ug0042",
+    "type": "ui-group",
+    "name": "On-board AI (AI Studio)",
+    "page": "up0036",
+    "width": "6",
+    "height": "1",
+    "order": 6,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  }
+]

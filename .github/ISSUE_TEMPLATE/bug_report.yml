@@ -1,0 +1,45 @@
+name: Bug report / รายงานปัญหา
+description: Something does not work as documented. / มีอะไรไม่ทำงานตามเอกสาร
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please check [Troubleshooting](https://github.com/myelosoft/cuee-aiot-e84/blob/main/docs/en/15-troubleshooting.md) first.
+        ขอบคุณครับ ลองดู [แก้ปัญหา](https://github.com/myelosoft/cuee-aiot-e84/blob/main/docs/th/15-troubleshooting.md) ก่อนนะครับ — เขียนภาษาไทยหรืออังกฤษก็ได้
+  - type: input
+    id: version
+    attributes:
+      label: Firmware version / เวอร์ชันเฟิร์มแวร์
+      description: Shown in the System card and at the top of the serial log.
+      placeholder: "1.5.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / หมวด
+      options: [Build / flash, Sensors, LCD, Web dashboard, Wi-Fi, Vision, Edge AI, MQTT, Modbus, Rules, Storage / time, Node-RED / tools, Documentation, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / เกิดอะไรขึ้น และคาดว่าควรเป็นอย่างไร
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / ขั้นตอนที่ทำให้เกิด
+      placeholder: "1. ...\n2. ...\n3. ..."
+  - type: textarea
+    id: log
+    attributes:
+      label: Serial log from boot (115200 8N1) / serial log ตั้งแต่บูต
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment / สภาพแวดล้อม
+      placeholder: "Windows 11, ModusToolbox 3.6, KIT_PSE84_AI + QWA309"

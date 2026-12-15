@@ -1,0 +1,33 @@
+name: Host tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    name: CM33 services + CM55 AI engine (gcc, ASan/UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install numpy (AI parity test)
+        run: python -m pip install --upgrade pip numpy
+
+      - name: Repository checks (docs links, web page, changelog)
+        run: python3 tools/check_repo.py
+
+      - name: Host test suite
+        run: bash tests/host/run.sh

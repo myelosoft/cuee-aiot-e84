@@ -1,0 +1,40 @@
+{
+  "model": "yolov8n-cls",
+  "task": "classify",
+  "slot": "cls",
+  "input": [
+    160,
+    160
+  ],
+  "classes": 1000,
+  "int8_tflite_bytes": 2868392,
+  "vela_bytes": 2486384,
+  "arena": 275456,
+  "input_quant": {
+    "scale": 0.003921568859368563,
+    "zp": -128
+  },
+  "outputs": [
+    {
+      "kind": "VISION_OUT_CLS",
+      "stride": 0,
+      "h": 1,
+      "w": 1,
+      "c": 1000,
+      "scale": 0.22645410895347595,
+      "zp": -55
+    }
+  ],
+  "vela": {
+    "vela_version": "4.2.0",
+    "infer_ms": 16.57663884,
+    "sram_kib": 204.890625,
+    "flash_kib": 2426.84375,
+    "macs": 104182400.0,
+    "npu_cycles": 4592391.0,
+    "cpu_ops": 0.0,
+    "npu_ops": 113.0,
+    "total_ops": 113.0,
+    "cpu_op_types": []
+  }
+}
