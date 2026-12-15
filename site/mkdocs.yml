@@ -1,0 +1,135 @@
+# Docs site for GitHub Pages — built by tools/build_site.py (do not run mkdocs on docs/ directly:
+# the script first copies docs/ to build/site/docs-src and turns links to files outside docs/
+# into GitHub links).
+site_name: AIoT PSoC Edge E84 · Docs
+site_description: Bilingual (Thai / English) documentation for the open firmware of the TESAIoT Development Kit
+site_author: Dr. Natthakorn Kasamsumran (NKR), ESID Research Laboratory, Chulalongkorn University
+site_url: https://myelosoft.github.io/cuee-aiot-e84/docs/
+repo_url: https://github.com/myelosoft/cuee-aiot-e84
+repo_name: myelosoft/cuee-aiot-e84
+edit_uri: edit/main/docs/
+copyright: >
+  Copyright © 2026 Dr. Natthakorn Kasamsumran (NKR), Embedded Systems and IC Design (ESID) Research Laboratory,
+  Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University · Apache-2.0 ·
+  “PSoC” is a trademark of Infineon Technologies AG; this project is not affiliated with Infineon or TESA.
+
+docs_dir: ../build/site/docs-src
+site_dir: ../build/site/out/docs
+
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Light mode }
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Dark mode }
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+extra:
+  homepage: https://myelosoft.github.io/cuee-aiot-e84/
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/myelosoft/cuee-aiot-e84
+      name: Source on GitHub
+
+extra_css:
+  - assets/extra.css
+
+plugins:
+  - search:
+      lang: [en, th]
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - toc:
+      permalink: "#"
+      slugify: !!python/name:cuee_slug.slugify
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - ภาษาไทย:
+      - th/README.md
+      - th/01-getting-started.md
+      - th/02-hardware.md
+      - th/03-architecture.md
+      - th/04-screen-and-web.md
+      - th/05-vision.md
+      - th/06-edge-ai.md
+      - th/07-mqtt.md
+      - th/08-modbus.md
+      - th/09-rules.md
+      - th/10-storage-and-time.md
+      - th/11-node-red-and-tools.md
+      - th/12-web-api.md
+      - th/13-developer-guide.md
+      - th/14-testing-and-status.md
+      - th/15-troubleshooting.md
+      - th/16-faq.md
+      - th/17-learning-and-teaching.md
+      - th/18-glossary.md
+      - th/19-advanced-development.md
+  - English:
+      - en/README.md
+      - en/01-getting-started.md
+      - en/02-hardware.md
+      - en/03-architecture.md
+      - en/04-screen-and-web.md
+      - en/05-vision.md
+      - en/06-edge-ai.md
+      - en/07-mqtt.md
+      - en/08-modbus.md
+      - en/09-rules.md
+      - en/10-storage-and-time.md
+      - en/11-node-red-and-tools.md
+      - en/12-web-api.md
+      - en/13-developer-guide.md
+      - en/14-testing-and-status.md
+      - en/15-troubleshooting.md
+      - en/16-faq.md
+      - en/17-learning-and-teaching.md
+      - en/18-glossary.md
+      - en/19-advanced-development.md
+  - Credits:
+      - CREDITS.md
+      - THIRD_PARTY_NOTICES.md
+      - upstream/README.md
+      - upstream/infineon-i3c-err-event.md
+      - upstream/tesaiot-issues.md

@@ -74,7 +74,8 @@ and plot, the confusion matrix with a paragraph on what it shows, a commit or pa
   models go back to the defaults ([Storage and time](10-storage-and-time.md#101-what-is-saved-to-flash)).
 - **The setup network password** is `cuee1234` on every board. Change `WIFI_AP_PASSWORD` in
   `proj_cm33_ns/app_config.h` before building if students should not reach each other’s boards.
-- **More students than boards?** Pair the mock server and the board simulator with the real boards: everyone can do
+- **More students than boards?** Pair the [online demo](https://myelosoft.github.io/cuee-aiot-e84/demo/), the mock server and the board simulator with the
+  real boards: everyone can do
   labs 3, 4, 5, 6 (training part) and 9 on a laptop.
 - **Safety:** read the [switches](02-hardware.md#23-switches) and
   [shared pins](02-hardware.md#24-shared-pins--read-this-before-wiring-anything) before anyone wires anything to the

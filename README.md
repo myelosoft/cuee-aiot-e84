@@ -10,7 +10,7 @@ on-device Vision on the NPU, Edge AI you train in the browser, MQTT, Modbus and 
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![ModusToolbox](https://img.shields.io/badge/ModusToolbox-3.6-1a1a2e)](docs/en/01-getting-started.md)
 
-**English** · [ภาษาไทย](README.th.md)
+**English** · [ภาษาไทย](README.th.md) · **[Website](https://myelosoft.github.io/cuee-aiot-e84/?lang=en)** · **[Live demo](https://myelosoft.github.io/cuee-aiot-e84/demo/)** · **[Docs site](https://myelosoft.github.io/cuee-aiot-e84/docs/en/)**
 
 <img src="docs/images/social-preview.png" alt="AIoT PSoC Edge E84 by NKR ESID CUEE: open firmware for the TESAIoT Development Kit, with the LCD home page, Vision on the NPU, Edge AI Studio, MQTT, Modbus RTU, no-code rules and web dashboard" width="100%">
 
@@ -42,7 +42,7 @@ platform that you configure from a phone, without touching code.
 | A teacher preparing a course | [Running a class](docs/en/17-learning-and-teaching.md#174-running-a-class) and [project ideas](docs/en/17-learning-and-teaching.md#175-project-ideas) |
 | A researcher | [Research uses](docs/en/17-learning-and-teaching.md#176-research-uses) and [how to cite](#citing) |
 | An experienced developer taking it further | [Advanced development](docs/en/19-advanced-development.md) — forking, invariants, budgets, porting, roadmap |
-| Without a board yet | `python3 tools/dashboard_mock_server.py`, then open http://127.0.0.1:8765/ ([details](docs/en/01-getting-started.md#110-try-it-without-a-board)) |
+| Without a board yet | Try the [live demo in your browser](https://myelosoft.github.io/cuee-aiot-e84/demo/), or run `python3 tools/dashboard_mock_server.py` ([details](docs/en/01-getting-started.md#110-try-it-without-a-board)) |
 
 Free for anyone — students and teachers at any institution — to use, change and teach with. Unfamiliar words:
 [Glossary](docs/en/18-glossary.md).

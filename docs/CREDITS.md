@@ -34,6 +34,9 @@ interface are its own.
 | `serial-memory` 3.1.0 (fetched by `make getlibs`) | Infineon | Infineon |
 | `proj_cm55/app/fonts/cuee_thai_16.c`, `cuee_thai_20.c` (Thai glyphs U+0E01–0E5B, generated with lv_font_conv 1.5.2) | Sarabun by Cadson Demak (Google Fonts) | SIL Open Font License 1.1 (`Sarabun-OFL.txt` beside them) |
 | Test photo in `docs/images/lcd_vision.png`, `lcd_pages.png` (faces blurred) | Ultralytics `bus.jpg` (github.com/ultralytics/ultralytics) | AGPL-3.0 |
+| Board photos in `site/assets/photos/` (screen content composited from firmware screenshots) | taken by the author for this project | Apache-2.0 (as this repository); TESA and Infineon logos printed on the board are their trademarks |
+| Web fonts in `site/assets/fonts/` (subsets, WOFF2) | Inter (The Inter Project Authors), Sarabun (Cadson Demak) | SIL Open Font License 1.1 (`Inter-OFL.txt`, `Sarabun-OFL.txt` beside them) |
+| Docs site theme (assets served on the website, not in the firmware) | Material for MkDocs, MkDocs | MIT / BSD-2-Clause |
 | Node-RED flows (`tools/node-red/`) | written for this project; run on Node-RED (Apache-2.0) and FlowFuse Dashboard 2.0 (Apache-2.0) | Apache-2.0 |
 | Libraries fetched by `make getlibs` | Infineon (PDL/HAL, WHD, WCM, lwIP glue, display/touch/radar drivers), FreeRTOS, lwIP, mbed TLS, LVGL 9.5 | their own licences |
 

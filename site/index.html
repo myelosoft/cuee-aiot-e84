@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<!-- Project website · AIoT PSoC Edge E84 by NKR ESID CUEE
+     Copyright 2026 Dr. Natthakorn Kasamsumran (NKR), ESID Research Laboratory, Chulalongkorn University
+     SPDX-License-Identifier: Apache-2.0 · built by tools/build_site.py, published by .github/workflows/pages.yml -->
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIoT PSoC™ Edge E84 by NKR ESID CUEE — open firmware for the TESAIoT Development Kit</title>
+<meta name="description" content="Open firmware for the TESAIoT Development Kit (Infineon PSoC Edge E84): every sensor, Thai touchscreen, web dashboard, YOLOv8n vision on the NPU, browser-trained Edge AI, MQTT, Modbus RTU and no-code rules. Bilingual docs and 12 teaching labs. Apache-2.0.">
+<meta property="og:title" content="AIoT PSoC™ Edge E84 by NKR ESID CUEE">
+<meta property="og:description" content="Open firmware for the TESAIoT Development Kit — teaching, projects and research. Try the live dashboard in your browser.">
+<meta property="og:image" content="https://myelosoft.github.io/cuee-aiot-e84/assets/og.png">
+<meta property="og:url" content="https://myelosoft.github.io/cuee-aiot-e84/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Cpath d='M14 46 26 16h6l12 30h-7l-2.6-7H23.6L21 46zm11.6-13h8.8L30 21.4z' fill='%23f28b3b'/%3E%3Ccircle cx='49' cy='18' r='5' fill='%237fe7ff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(assets/fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(assets/fonts/inter-600.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:800;font-display:swap;src:url(assets/fonts/inter-800.woff2) format("woff2")}
+@font-face{font-family:"Inter Display";font-weight:800;font-display:swap;src:url(assets/fonts/interdisplay-800.woff2) format("woff2")}
+@font-face{font-family:"Sarabun";font-weight:400;font-display:swap;src:url(assets/fonts/sarabun-400.woff2) format("woff2")}
+@font-face{font-family:"Sarabun";font-weight:700;font-display:swap;src:url(assets/fonts/sarabun-700.woff2) format("woff2")}
+
+:root{
+  --bg:#05080f; --bg2:#0a0f1a; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --ink:#e8edf7; --mute:#97a3b8; --dim:#6b778c;
+  --or:#f28b3b; --or2:#ffb36b; --cy:#7fe7ff; --cy2:#00d4ff; --gr:#3dff9a; --vi:#a07bff; --rd:#ff5f6d; --ye:#ffd166;
+  --sans:"Inter","Sarabun",system-ui,"Segoe UI","Leelawadee UI","Noto Sans Thai",sans-serif;
+  --disp:"Inter Display","Inter","Sarabun",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html[data-lang=th] body{font-size:17.5px}
+a{color:var(--or2);text-decoration:none} a:hover{color:#fff}
+img{max-width:100%;height:auto;display:block}
+html[data-lang=th] .en, html[data-lang=en] .th{display:none!important}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(10px)}
+.bg .g1{left:-260px;top:-300px;width:820px;height:820px;background:radial-gradient(circle,rgba(242,139,59,.22),transparent 62%)}
+.bg .g2{right:-300px;top:30vh;width:900px;height:900px;background:radial-gradient(circle,rgba(0,212,255,.14),transparent 60%)}
+.bg .g3{left:30vw;bottom:-400px;width:900px;height:800px;background:radial-gradient(circle,rgba(160,123,255,.12),transparent 62%)}
+.bg .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px);background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,8,15,.72);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 16px/1 var(--disp);color:var(--ink);white-space:nowrap}
+.brand b{color:var(--or)} .brand small{font:600 11px/1 var(--sans);color:var(--cy);letter-spacing:.16em}
+.links{display:flex;gap:18px;margin-left:auto;font:600 14px/1 var(--sans)}
+.links a{color:var(--mute)} .links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:7px 12px;font:700 12px/1 var(--sans);color:var(--mute);letter-spacing:.06em}
+html[data-lang=th] .lang .bth, html[data-lang=en] .lang .ben{background:var(--or);color:#160b02}
+.gh{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);color:var(--ink);font:600 13px/1 var(--sans)}
+.gh svg{width:16px;height:16px;fill:currentColor}
+.burger{display:none}
+
+/* hero */
+.hero{padding:70px 0 40px}
+.hero .wrap.split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);font:700 12px/1 var(--sans);letter-spacing:.14em;color:#b9c4d8}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr)}
+h1{margin:22px 0 0;font:800 clamp(38px,5vw,62px)/1.08 var(--disp);letter-spacing:-.02em}
+html[data-lang=th] h1{font-family:"Sarabun",var(--disp);font-weight:700;letter-spacing:0;line-height:1.18}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--or2),var(--or) 45%,var(--rd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.by{margin-top:16px;font:700 15px/1 var(--sans);letter-spacing:.3em;color:var(--cy);text-shadow:0 0 16px rgba(0,212,255,.45)}
+.lead{margin-top:20px;color:#b7c2d6;font-size:1.06em;max-width:590px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;font:700 15px/1 var(--sans);border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.pri{background:linear-gradient(135deg,var(--or2),var(--or));color:#170a01;border:0;box-shadow:0 10px 30px rgba(242,139,59,.35)}
+.btn.pri:hover{color:#000;transform:translateY(-1px)} .btn:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.stage{position:relative;perspective:1500px;max-width:560px;justify-self:center;width:100%}
+.stage .photo{border-radius:20px;overflow:hidden;transform:rotateY(-14deg) rotateX(8deg) rotateZ(-1deg);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 0 2px rgba(242,139,59,.45),0 0 60px rgba(242,139,59,.28),0 50px 90px rgba(0,0,0,.7);transition:transform .6s}
+.stage:hover .photo{transform:rotateY(-6deg) rotateX(4deg)}
+.stage .cap{margin-top:16px;font-size:12px;color:var(--dim);text-align:center}
+.float{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(10,15,26,.86);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(6px);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.float b{display:block;font:800 22px/1 var(--disp)} .float span{display:block;margin-top:5px;font:600 11.5px/1.25 var(--sans);color:var(--mute)}
+.f1{left:-26px;bottom:44px} .f1 b{color:var(--cy);text-shadow:0 0 14px rgba(0,212,255,.5)}
+.f2{right:-10px;top:-18px} .f2 b{color:var(--or2);text-shadow:0 0 14px rgba(242,139,59,.5)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:46px auto 0}
+.stat{padding:18px 16px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line)}
+.stat b{display:block;font:800 30px/1 var(--disp);letter-spacing:-.01em}
+.stat span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:var(--mute)}
+
+/* sections */
+section{padding:90px 0 20px}
+.kicker{display:flex;align-items:center;gap:12px;font:700 13px/1 var(--sans);letter-spacing:.2em;color:var(--or)}
+.kicker::after{content:"";height:1px;flex:0 0 60px;background:linear-gradient(90deg,var(--or),transparent)}
+h2{margin-top:14px;font:800 clamp(30px,3.6vw,44px)/1.12 var(--disp);letter-spacing:-.015em}
+html[data-lang=th] h2{font-family:"Sarabun",var(--disp);font-weight:700;letter-spacing:0;line-height:1.25}
+.sub{margin-top:12px;color:var(--mute);max-width:760px}
+
+/* tour */
+.tour{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;margin-top:34px;align-items:start}
+.board{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.board img{width:100%}
+.hs{all:unset;position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;font:800 13px/1 var(--sans);color:#160b02;background:var(--or);
+  box-shadow:0 0 0 4px rgba(242,139,59,.25),0 0 18px rgba(242,139,59,.8);transition:transform .2s}
+.hs::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(242,139,59,.7);animation:ping 2.2s infinite}
+.hs:hover,.hs.on{transform:scale(1.18);background:var(--cy);box-shadow:0 0 0 4px rgba(0,212,255,.3),0 0 22px rgba(0,212,255,.9)}
+.hs.on::after{border-color:rgba(0,212,255,.8)}
+.hs:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes ping{0%{transform:scale(.8);opacity:.9}80%,100%{transform:scale(1.6);opacity:0}}
+.panel{position:sticky;top:88px;padding:24px;border-radius:18px;background:linear-gradient(170deg,rgba(242,139,59,.10),rgba(0,212,255,.05) 60%,rgba(255,255,255,.02));
+  border:1px solid rgba(242,139,59,.3);min-height:300px}
+.panel .no{font:800 12px/1 var(--sans);letter-spacing:.2em;color:var(--or)}
+.panel h3{margin-top:10px;font:800 24px/1.2 var(--disp)}
+html[data-lang=th] .panel h3{font-family:"Sarabun",var(--disp);font-weight:700}
+.panel p{margin-top:10px;color:#c3cddd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{padding:5px 10px;border-radius:8px;font:700 12px/1.2 var(--sans);background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}
+.tag.core{border-color:rgba(0,212,255,.45);color:var(--cy)}
+.tag.sw{border-color:rgba(255,209,102,.45);color:var(--ye)}
+.panel .more{display:inline-block;margin-top:16px;font-weight:700}
+.panel .nav{display:flex;gap:8px;margin-top:20px}
+.panel .nav button{all:unset;cursor:pointer;padding:8px 12px;border-radius:9px;border:1px solid var(--line);font:700 13px/1 var(--sans);color:var(--mute)}
+.panel .nav button:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.hidden-note{margin-top:14px;font-size:13.5px;color:var(--dim)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.fc{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.fc:hover{transform:translateY(-4px);border-color:rgba(242,139,59,.5)}
+.fc .im{height:150px;overflow:hidden;background:#0b0f18;border-bottom:1px solid var(--line)}
+.fc .im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fc .tx{padding:16px 18px 20px}
+.fc h3{font:800 17px/1.3 var(--sans)}
+.fc p{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--mute)}
+.fc .k{display:inline-block;margin-bottom:8px;font:800 11px/1 var(--sans);letter-spacing:.16em}
+
+/* demo */
+.demo{margin-top:30px;border-radius:20px;overflow:hidden;border:1px solid rgba(0,212,255,.35);box-shadow:0 0 50px rgba(0,212,255,.12),0 40px 80px rgba(0,0,0,.6);background:#0b0f18}
+.demo .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0f1522;border-bottom:1px solid var(--line);font:600 13px/1 var(--mono);color:var(--mute)}
+.demo .bar i{width:11px;height:11px;border-radius:50%;background:#2a3346} .demo .bar i:nth-child(1){background:#ff5f56}.demo .bar i:nth-child(2){background:#ffbd2e}.demo .bar i:nth-child(3){background:#27c93f}
+.demo .bar span{margin-left:10px} .demo .bar a{margin-left:auto;font-family:var(--sans);font-weight:700}
+.demo .view{position:relative;height:min(78vh,760px)}
+.demo iframe{width:100%;height:100%;border:0;display:block}
+.demo .start{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,rgba(5,8,15,.55),rgba(5,8,15,.9)),url(assets/shots/web_dashboard.webp) top/cover}
+.demo .start .btn{font-size:17px;padding:16px 26px}
+.demo .start p{margin-top:14px;color:#c3cddd;font-size:14px}
+.tries{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.try{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.try b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:14px;margin-top:34px;align-items:stretch}
+.core{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.core h3{font:800 18px/1.2 var(--sans)} .core .t{font:700 12px/1 var(--sans);letter-spacing:.14em;margin-bottom:10px}
+.core ul{list-style:none;margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}
+.core li{padding:5px 9px;border-radius:8px;font-size:13px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.c0 .t{color:var(--dim)} .c1{border-color:rgba(0,212,255,.35)} .c1 .t{color:var(--cy)} .c2{border-color:rgba(242,139,59,.4)} .c2 .t{color:var(--or)}
+.shm{grid-column:2 / 4;text-align:center;padding:12px;border-radius:14px;border:1px dashed rgba(160,123,255,.55);color:#cbb8ff;font-size:14px;background:rgba(160,123,255,.06)}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
+.role{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.role:hover{border-color:rgba(242,139,59,.55);color:var(--ink);transform:translateY(-3px)}
+.role .ic{font-size:26px} .role b{font-size:16.5px;line-height:1.3} .role span{font-size:14px;color:var(--mute);line-height:1.5} .role em{margin-top:auto;font-style:normal;font-weight:700;color:var(--or2);font-size:14px}
+
+/* start */
+.steps{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:30px}
+pre{margin:0;padding:20px 22px;border-radius:16px;background:#0b111d;border:1px solid var(--line);overflow:auto;font:500 14px/1.7 var(--mono);color:#d6deeb}
+pre .c{color:#6b7a93} pre .p{color:var(--cy)}
+.notes{display:flex;flex-direction:column;gap:12px}
+.note{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.note b{color:var(--ink)}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:210px;gap:12px;margin-top:30px}
+.gal figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:8px;background:rgba(5,8,15,.8);font-size:12.5px;color:#cfd8e6}
+
+/* credits */
+.cred{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:30px}
+.box{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.box h3{font:800 16px/1.3 var(--sans);margin-bottom:8px}
+.box p,.box li{font-size:14.5px;color:var(--mute)} .box ul{padding-left:18px;margin-top:6px}
+.cite{margin-top:10px;padding:14px;border-radius:12px;background:#0b111d;border:1px solid var(--line);font:500 13px/1.6 var(--mono);color:#cfd8e6;position:relative}
+.copy{all:unset;cursor:pointer;position:absolute;right:10px;top:10px;padding:5px 9px;border-radius:7px;font:700 12px/1 var(--sans);background:rgba(255,255,255,.08);color:var(--ink)}
+
+footer{margin-top:90px;padding:36px 0 60px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{color:var(--mute)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .hero .wrap.split,.tour,.steps,.cred{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)} .feat{grid-template-columns:repeat(2,1fr)} .roles{grid-template-columns:repeat(2,1fr)}
+  .tries{grid-template-columns:repeat(2,1fr)} .arch{grid-template-columns:1fr} .shm{grid-column:auto}
+  .panel{position:static} .links{display:none} .stage{max-width:640px;margin:20px auto 0}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px)} .stats{grid-template-columns:repeat(2,1fr)} .feat,.roles,.tries{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px} .gal figure:first-child{grid-column:span 2;grid-row:auto}
+  .hs{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:11px} .f1,.f2{display:none} .gh span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><div class="dots"></div></div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>AIoT</b> E84 <small>NKR ESID CUEE</small></a>
+    <div class="links">
+      <a href="#tour"><span class="th">ทัวร์บอร์ด</span><span class="en">Board tour</span></a>
+      <a href="#features"><span class="th">ฟีเจอร์</span><span class="en">Features</span></a>
+      <a href="#demo"><span class="th">ลองเดโม</span><span class="en">Live demo</span></a>
+      <a href="#learn"><span class="th">เรียน / สอน</span><span class="en">Learn &amp; teach</span></a>
+      <a data-docs="README" href="docs/th/"><span class="th">เอกสาร</span><span class="en">Docs</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="bth" data-set-lang="th" lang="th">ไทย</button><button class="ben" data-set-lang="en" lang="en">EN</button>
+    </div>
+    <a class="gh" href="https://github.com/myelosoft/cuee-aiot-e84"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="pill"><i></i>OPEN FIRMWARE · v{{VERSION}} · APACHE-2.0</div>
+      <h1>
+        <span class="th">เปลี่ยนบอร์ด <em>AIoT</em><br>ให้เป็นห้องแล็บ<br>ที่ใช้ได้ตั้งแต่วันแรก</span>
+        <span class="en">Turn the <em>AIoT</em> kit<br>into a lab you can<br>use on day one</span>
+      </h1>
+      <div class="by">BY NKR ESID CUEE</div>
+      <p class="lead th">เฟิร์มแวร์เปิดสำหรับ <b>TESAIoT Development Kit</b> (Infineon PSoC™ Edge E84) — ใช้เซนเซอร์ได้ครบ
+        จอสัมผัสภาษาไทย <b>Vision บน NPU</b> <b>Edge AI ที่เทรนในเบราว์เซอร์</b> MQTT, Modbus และกฎอัตโนมัติ
+        ตั้งค่าทุกอย่างจากมือถือ ไม่ต้องเขียนโค้ด</p>
+      <p class="lead en">Open firmware for the <b>TESAIoT Development Kit</b> (Infineon PSoC™ Edge E84) — every sensor,
+        a Thai-capable touchscreen, <b>vision on the NPU</b>, <b>Edge AI you train in the browser</b>, MQTT, Modbus and
+        no-code rules, all set up from a phone.</p>
+      <div class="cta">
+        <a class="btn pri" href="#demo"><span class="th">▶ ลองแดชบอร์ดสด</span><span class="en">▶ Try the live dashboard</span></a>
+        <a class="btn" data-docs="01-getting-started" href="docs/th/01-getting-started/"><span class="th">เริ่มต้นใช้งาน</span><span class="en">Get started</span></a>
+        <a class="btn" href="https://github.com/myelosoft/cuee-aiot-e84">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="stage reveal">
+      <div class="photo"><img src="assets/photos/board-top.webp" width="1570" height="1280"
+        alt="TESAIoT Development Kit seen from above, running the firmware's Home page on the 4.3-inch screen"></div>
+      <div class="float f1"><b>62 ms</b><span>YOLOv8n · Ethos-U55 NPU</span></div>
+      <div class="float f2"><b>100 %</b><span class="th">op ของโมเดลอยู่บน NPU</span><span class="en">model ops on the NPU</span></div>
+      <p class="cap"><span class="th">ภาพบอร์ดจริง หน้าจอเป็นภาพหน้าจอเฟิร์มแวร์ที่ซ้อนลงไป</span><span class="en">Real board photo; the screen shows a firmware screenshot placed over it.</span></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b style="color:var(--or2)">3 + NPU</b><span class="th">คอร์ Arm และ Ethos-U55 ใช้งานครบ</span><span class="en">Arm cores and an Ethos-U55, all in use</span></div>
+      <div class="stat"><b style="color:var(--cy)">62 ms</b><span class="th">ต่อเฟรม YOLOv8n (วัดบนบอร์ด)</span><span class="en">per YOLOv8n frame, measured</span></div>
+      <div class="stat"><b style="color:var(--gr)">42</b><span class="th">ตัวแปรในกฎอัตโนมัติ</span><span class="en">variables for no-code rules</span></div>
+      <div class="stat"><b style="color:var(--ye)">19 × 2</b><span class="th">หัวข้อเอกสาร ไทยและอังกฤษ</span><span class="en">guides in Thai and English</span></div>
+      <div class="stat"><b style="color:var(--vi)">12</b><span class="th">แล็บพร้อมใช้สอน</span><span class="en">ready-made teaching labs</span></div>
+      <div class="stat"><b style="color:var(--rd)">250+</b><span class="th">การทดสอบอัตโนมัติบน PC</span><span class="en">automated host checks</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="kicker reveal">01 · <span class="th">ทัวร์บอร์ด</span><span class="en">BOARD TOUR</span></div>
+    <h2 class="reveal"><span class="th">ทุกส่วนบนบอร์ด และเฟิร์มแวร์ใช้มันอย่างไร</span><span class="en">Every part of the board, and what the firmware does with it</span></h2>
+    <p class="sub reveal"><span class="th">กดจุดสีส้มบนภาพ หรือใช้ปุ่มลูกศร เพื่อดูว่าแต่ละส่วนคืออะไร คอร์ไหนดูแล และต้องเปิดสวิตช์อะไร</span>
+      <span class="en">Click an orange dot or use the arrows to see what each part is, which core owns it, and which switch it needs.</span></p>
+    <div class="tour">
+      <div class="board reveal" id="board">
+        <img src="assets/photos/board-top.webp" width="1570" height="1280" alt="Top view of the TESAIoT Development Kit with numbered points of interest">
+      </div>
+      <aside class="panel reveal" id="panel" aria-live="polite"></aside>
+    </div>
+    <p class="hidden-note"><span class="th">มองไม่เห็นจากด้านบน: ตัวต้านทานปรับค่า VR1–VR4 อยู่ใต้ขอบขวาของจอ ส่วนเรดาร์ 60 GHz และไมโครโฟนอยู่บนบอร์ดฐาน — ดูตารางครบใน</span>
+      <span class="en">Not visible from above: the pots VR1–VR4 sit under the screen’s right edge; the 60 GHz radar and the microphone are on the base board — full table in</span>
+      <a data-docs="02-hardware" href="docs/th/02-hardware/"><span class="th">ฮาร์ดแวร์</span><span class="en">Hardware</span></a>.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker reveal">02 · <span class="th">ฟีเจอร์</span><span class="en">FEATURES</span></div>
+    <h2 class="reveal"><span class="th">ครบตั้งแต่เซนเซอร์ถึง AI บนอุปกรณ์</span><span class="en">From sensors to on-device AI</span></h2>
+    <div class="feat">
+      <a class="fc reveal" data-docs="05-vision" href="docs/th/05-vision/"><div class="im"><img loading="lazy" src="assets/shots/lcd_vision.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--rd)">VISION</span><h3><span class="th">ตรวจจับวัตถุบน NPU</span><span class="en">Object detection on the NPU</span></h3>
+        <p><span class="th">YOLOv8n และ YOLOv8n-cls ทุก layer รันบน Ethos-U55 พร้อมสคริปต์แปลงโมเดลของคุณเอง</span><span class="en">YOLOv8n and YOLOv8n-cls, every layer on the Ethos-U55, plus a script to convert your own model.</span></p></div></a>
+      <a class="fc reveal" data-docs="06-edge-ai" href="docs/th/06-edge-ai/"><div class="im"><img loading="lazy" src="assets/shots/web_ai_studio.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--or)">EDGE AI STUDIO</span><h3><span class="th">สอนบอร์ดในไม่กี่นาที</span><span class="en">Teach the board in minutes</span></h3>
+        <p><span class="th">อัดท่าทาง เสียง หรือเรดาร์ เทรนในเบราว์เซอร์ แล้วกด Deploy ลงบอร์ด ไม่ต้องใช้คลาวด์</span><span class="en">Record gestures, sounds or radar patterns, train in the browser, deploy — no cloud.</span></p></div></a>
+      <a class="fc reveal" data-docs="09-rules" href="docs/th/09-rules/"><div class="im"><img loading="lazy" src="assets/shots/web_rules.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--ye)">NO-CODE RULES</span><h3><span class="th">IF … THEN … บนบอร์ด</span><span class="en">IF … THEN … on the board</span></h3>
+        <p><span class="th">42 ตัวแปร 8 การกระทำ ทำงานแม้ไม่มี Wi-Fi บันทึกลง flash</span><span class="en">42 variables, 8 actions, runs without Wi-Fi, saved to flash.</span></p></div></a>
+      <a class="fc reveal" data-docs="07-mqtt" href="docs/th/07-mqtt/"><div class="im"><img loading="lazy" src="assets/shots/nodered_dashboard.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--cy)">MQTT · NODE-RED · HA</span><h3><span class="th">ต่อ IoT ได้ทันที</span><span class="en">IoT-ready</span></h3>
+        <p><span class="th">MQTT พร้อม TLS, Home Assistant discovery, ชุด flow ของ Node-RED และบอร์ดจำลอง</span><span class="en">MQTT with TLS, Home Assistant discovery, Node-RED flows and a board simulator.</span></p></div></a>
+      <a class="fc reveal" data-docs="08-modbus" href="docs/th/08-modbus/"><div class="im"><img loading="lazy" src="assets/shots/web_modbus.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--vi)">MODBUS RTU</span><h3><span class="th">เซนเซอร์อุตสาหกรรมผ่าน RS-485</span><span class="en">Industrial sensors over RS-485</span></h3>
+        <p><span class="th">อ่าน XY-MD02 ได้ในคลิกเดียว มีเครื่องมือ request, scan และดู traffic สำหรับสอน</span><span class="en">One-click XY-MD02, plus request, scan and traffic tools for teaching.</span></p></div></a>
+      <a class="fc reveal" data-docs="04-screen-and-web" href="docs/th/04-screen-and-web/"><div class="im"><img loading="lazy" src="assets/shots/lcd_thai.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--gr)">LCD · WEB</span><h3><span class="th">จอสัมผัสและเว็บภาษาไทย</span><span class="en">Thai touchscreen and web</span></h3>
+        <p><span class="th">หกหน้าบนจอ 4.3 นิ้ว เว็บแดชบอร์ด 32 KB ในตัวเฟิร์มแวร์ ตั้ง Wi-Fi ด้วย QR</span><span class="en">Six LCD pages, a 32 KB built-in dashboard, Wi-Fi setup by QR code.</span></p></div></a>
+      <a class="fc reveal" data-docs="10-storage-and-time" href="docs/th/10-storage-and-time/"><div class="im"><img loading="lazy" src="assets/shots/web_dashboard.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--or2)">STORAGE · NTP</span><h3><span class="th">จำค่าได้ปลอดภัย</span><span class="en">Settings that stay</span></h3>
+        <p><span class="th">LittleFS บน QSPI พร้อม XIP guard ที่พักคอร์ CM55 ระหว่างเขียน flash และเวลาจริงจาก NTP</span><span class="en">LittleFS on QSPI with an XIP guard that parks the CM55 during writes; real time from NTP.</span></p></div></a>
+      <a class="fc reveal" data-docs="14-testing-and-status" href="docs/th/14-testing-and-status/"><div class="im"><img loading="lazy" src="assets/shots/web_vision.webp" alt=""></div><div class="tx">
+        <span class="k" style="color:var(--rd)">TESTED</span><h3><span class="th">ทดสอบได้โดยไม่ต้องมีบอร์ด</span><span class="en">Testable without a board</span></h3>
+        <p><span class="th">250+ การทดสอบบน PC พร้อม ASan/UBSan รันทุกครั้งที่ push และบอกชัดว่าอะไรยืนยันบนบอร์ดแล้ว</span><span class="en">250+ host checks with ASan/UBSan on every push, and a clear board-confirmed status.</span></p></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="kicker reveal">03 · <span class="th">ลองของจริง</span><span class="en">LIVE DEMO</span></div>
+    <h2 class="reveal"><span class="th">แดชบอร์ดตัวจริง รันในเบราว์เซอร์ของคุณ</span><span class="en">The real dashboard, running in your browser</span></h2>
+    <p class="sub reveal"><span class="th">นี่คือหน้าเว็บเดียวกับที่ฝังอยู่ในเฟิร์มแวร์ ต่อกับบอร์ดจำลองที่ตอบเหมือนบอร์ดจริง ข้อมูลทั้งหมดอยู่ในเครื่องคุณ ไม่ได้ส่งไปไหน</span>
+      <span class="en">This is the same page that is built into the firmware, talking to a simulated board that answers like the real one. Everything stays in your browser.</span></p>
+    <div class="demo reveal">
+      <div class="bar"><i></i><i></i><i></i><span>http://192.168.1.57/ — simulated</span>
+        <a href="demo/" target="_blank" rel="noopener"><span class="th">เปิดเต็มจอ ↗</span><span class="en">Open full screen ↗</span></a></div>
+      <div class="view" id="demoView">
+        <div class="start"><div>
+          <button class="btn pri" id="demoGo"><span class="th">▶ เริ่มเดโม</span><span class="en">▶ Start the demo</span></button>
+          <p><span class="th">บอร์ดจำลอง · ไม่ต้องติดตั้งอะไร</span><span class="en">Simulated board · nothing to install</span></p>
+        </div></div>
+      </div>
+    </div>
+    <div class="tries">
+      <div class="try"><b><span class="th">สร้างกฎ</span><span class="en">Make a rule</span></b><span class="th">การ์ด Automation rules → เลือกตัวอย่าง → Add rule แล้วดูว่ามันทำงานเมื่อไร</span><span class="en">Automation rules card → pick an example → Add rule, then watch it fire.</span></div>
+      <div class="try"><b><span class="th">เทรน AI</span><span class="en">Train an AI</span></b><span class="th">AI Studio → use these → Record × 10 ทุก label → Train → Deploy</span><span class="en">AI Studio → use these → Record × 10 per label → Train → Deploy.</span></div>
+      <div class="try"><b><span class="th">อ่าน Modbus</span><span class="en">Read Modbus</span></b><span class="th">การ์ด Modbus → + XY-MD02 → Save แล้วเปิด Tools ดูเฟรมและ CRC</span><span class="en">Modbus card → + XY-MD02 → Save, then open Tools to see frames and CRCs.</span></div>
+      <div class="try"><b><span class="th">เปิดกล้อง</span><span class="en">Start vision</span></b><span class="th">การ์ด Vision → Start → Detect ภาพจำลองมีลูกบอลวิ่ง</span><span class="en">Vision card → Start → Detect; the simulated scene has a moving ball.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="arch">
+  <div class="wrap">
+    <div class="kicker reveal">04 · <span class="th">สถาปัตยกรรม</span><span class="en">ARCHITECTURE</span></div>
+    <h2 class="reveal"><span class="th">สามคอร์ หนึ่ง NPU แต่ละบัสมีเจ้าของคนเดียว</span><span class="en">Three cores, one NPU, one owner per bus</span></h2>
+    <p class="sub reveal"><span class="th">ไม่มี lock ข้ามคอร์ คอร์หนึ่งจึงทำให้อีกคอร์ค้างไม่ได้ สองคอร์คุยกันผ่านหน่วยความจำร่วมแบบ seqlock และคิวคำสั่งสองทิศ</span>
+      <span class="en">No cross-core locks, so one core can never stall the other. They talk through seqlocked shared memory and two command rings.</span></p>
+    <div class="arch reveal">
+      <div class="core c0"><div class="t">CM33 SECURE</div><h3><span class="th">บูตอย่างปลอดภัย</span><span class="en">Secure boot</span></h3>
+        <ul><li>TrustZone</li><li><span class="th">ส่งต่อให้ CM33 NS</span><span class="en">hands off to CM33 NS</span></li></ul></div>
+      <div class="core c1"><div class="t">CM33 NON-SECURE · FreeRTOS</div><h3><span class="th">เซนเซอร์ เครือข่าย และบริการ</span><span class="en">Sensors, network, services</span></h3>
+        <ul><li>IMU · mag · pressure · RH</li><li>Wi-Fi · SoftAP</li><li>Web + JSON API</li><li>MQTT / TLS</li><li>Rules</li><li>Modbus RTU</li><li>LittleFS · NTP</li><li>AI models</li></ul></div>
+      <div class="core c2"><div class="t">CM55 + ETHOS-U55 · FreeRTOS</div><h3><span class="th">จอ กล้อง และ AI</span><span class="en">Display, camera, AI</span></h3>
+        <ul><li>LCD + touch (LVGL 9)</li><li>CapSense · RGB</li><li>Radar 60 GHz</li><li>PDM mic</li><li>OV7675 camera</li><li>YOLOv8n on NPU</li><li>Edge AI engine</li></ul></div>
+      <div></div>
+      <div class="shm">⇅ <span class="th">หน่วยความจำร่วม: บล็อก seqlock ที่มีผู้เขียนรายเดียว + คิวคำสั่งสองทิศ</span><span class="en">shared memory: single-writer seqlock blocks + two command rings</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="learn">
+  <div class="wrap">
+    <div class="kicker reveal">05 · <span class="th">เรียน · สอน · วิจัย</span><span class="en">LEARN · TEACH · RESEARCH</span></div>
+    <h2 class="reveal"><span class="th">เริ่มตรงไหนดี</span><span class="en">Where to start</span></h2>
+    <p class="sub reveal"><span class="th">ใช้ แก้ไข และนำไปสอนได้ฟรี ทั้งนิสิต นักศึกษา และอาจารย์ทุกสถาบัน</span><span class="en">Free for students and teachers at any institution to use, change and teach with.</span></p>
+    <div class="roles">
+      <a class="role reveal" data-docs="01-getting-started" href="docs/th/01-getting-started/"><span class="ic">🚀</span>
+        <b><span class="th">เพิ่งเริ่ม ไม่เขียนโค้ด</span><span class="en">New, no coding</span></b>
+        <span><span class="th">flash ครั้งเดียว ที่เหลือตั้งค่าจากมือถือ</span><span class="en">Flash once, set up the rest from a phone.</span></span><em><span class="th">เริ่มต้นใช้งาน →</span><span class="en">Getting started →</span></em></a>
+      <a class="role reveal" data-docs="17-learning-and-teaching" href="docs/th/17-learning-and-teaching/"><span class="ic">🎓</span>
+        <b><span class="th">นิสิตนักศึกษา</span><span class="en">Students</span></b>
+        <span><span class="th">12 แล็บ จากไม่เขียนโค้ดจนถึงแก้เฟิร์มแวร์</span><span class="en">12 labs, from no code to firmware changes.</span></span><em><span class="th">ลำดับแล็บ →</span><span class="en">Lab sequence →</span></em></a>
+      <a class="role reveal" data-docs="17-learning-and-teaching" href="docs/th/17-learning-and-teaching/"><span class="ic">🧑‍🏫</span>
+        <b><span class="th">อาจารย์ผู้สอน</span><span class="en">Teachers</span></b>
+        <span><span class="th">จัดชั้นเรียน บอร์ดน้อยกว่าคน broker ในห้อง ไอเดียโครงงาน</span><span class="en">Running a class, more students than boards, project ideas.</span></span><em><span class="th">การจัดการเรียนการสอน →</span><span class="en">Running a class →</span></em></a>
+      <a class="role reveal" data-docs="17-learning-and-teaching" href="docs/th/17-learning-and-teaching/"><span class="ic">🔬</span>
+        <b><span class="th">นักวิจัย</span><span class="en">Researchers</span></b>
+        <span><span class="th">TinyML, NPU, เก็บข้อมูลเซนเซอร์ และวิธีอ้างอิง</span><span class="en">TinyML, NPUs, sensor data collection, citing.</span></span><em><span class="th">การใช้ในงานวิจัย →</span><span class="en">Research uses →</span></em></a>
+      <a class="role reveal" data-docs="19-advanced-development" href="docs/th/19-advanced-development/"><span class="ic">🛠️</span>
+        <b><span class="th">นักพัฒนาสายแข็ง</span><span class="en">Developers</span></b>
+        <span><span class="th">fork, กติกาการออกแบบ, งบหน่วยความจำ, port, roadmap</span><span class="en">Forking, invariants, budgets, porting, roadmap.</span></span><em><span class="th">การพัฒนาขั้นสูง →</span><span class="en">Advanced development →</span></em></a>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="kicker reveal">06 · <span class="th">ติดตั้ง</span><span class="en">INSTALL</span></div>
+    <h2 class="reveal"><span class="th">สามคำสั่ง แล้วบอร์ดก็พร้อม</span><span class="en">Three commands to a working board</span></h2>
+    <div class="steps">
+      <pre class="reveal"><span class="c"># ModusToolbox 3.6 · modus-shell (Windows) or any terminal</span>
+<span class="p">$</span> git clone https://github.com/myelosoft/cuee-aiot-e84.git
+<span class="p">$</span> cd cuee-aiot-e84
+<span class="p">$</span> bash tools/setup.sh          <span class="c"># once: libraries + patches</span>
+<span class="p">$</span> make build -j8 CUEE_WIFI_COUNTRY=WHD_COUNTRY_THAILAND
+<span class="p">$</span> make program
+<span class="c"># unplug USB, count to ten, plug in again → scan the QR code</span></pre>
+      <div class="notes">
+        <div class="note reveal"><b><span class="th">ยังไม่มีบอร์ด?</span><span class="en">No board yet?</span></b>
+          <span class="th">ลองเดโมด้านบน หรือรัน <code>python3 tools/dashboard_mock_server.py</code> บนเครื่องตัวเอง</span>
+          <span class="en">Use the demo above, or run <code>python3 tools/dashboard_mock_server.py</code> on your PC.</span></div>
+        <div class="note reveal"><b><span class="th">อาจารย์เตรียมบอร์ดทั้งห้อง</span><span class="en">Preparing a class set</span></b>
+          <span class="th">build ครั้งเดียวแล้ว flash ทุกบอร์ด นิสิตใช้แค่มือถือหรือเบราว์เซอร์</span>
+          <span class="en">Build once and flash every board; students only need a phone or a browser.</span></div>
+        <div class="note reveal"><b><span class="th">คู่มือเต็ม</span><span class="en">Full guide</span></b>
+          <a data-docs="01-getting-started" href="docs/th/01-getting-started/"><span class="th">ติดตั้ง ModusToolbox, build, flash และตั้ง Wi-Fi ทีละขั้น →</span><span class="en">Install ModusToolbox, build, flash and Wi-Fi, step by step →</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="wrap">
+    <div class="kicker reveal">07 · <span class="th">บอร์ดจริง</span><span class="en">THE REAL THING</span></div>
+    <h2 class="reveal">TESAIoT Development Kit</h2>
+    <div class="gal">
+      <figure class="reveal"><img loading="lazy" src="assets/photos/board-angle.webp" alt="The kit at an angle, with the firmware's Home page on the screen">
+        <figcaption><span class="th">SoM KIT_PSE84_AI บนบอร์ดฐาน QWA309 (หน้าจอซ้อนภาพ)</span><span class="en">KIT_PSE84_AI SoM on the QWA309 base board (screen composited)</span></figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="assets/photos/som-camera.webp" alt="PSoC Edge E84 AI Kit module and OV7675 camera">
+        <figcaption><span class="th">PSoC™ Edge E84 + กล้อง OV7675</span><span class="en">PSoC™ Edge E84 + OV7675 camera</span></figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="assets/photos/capsense-rgb.webp" alt="CapSense buttons and slider, RGB LED matrix, push buttons">
+        <figcaption><span class="th">CapSense, RGB matrix และปุ่มกด</span><span class="en">CapSense, RGB matrix and buttons</span></figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="assets/photos/headers-terminals.webp" alt="mikroBUS sockets with OPTIGA Trust M, Arduino-style headers, CAN and RS-485 terminals">
+        <figcaption><span class="th">mikroBUS, OPTIGA™ Trust M, CAN และ RS-485</span><span class="en">mikroBUS, OPTIGA™ Trust M, CAN and RS-485</span></figcaption></figure>
+      <figure class="reveal"><img loading="lazy" src="assets/photos/pots-buttons.webp" alt="Four potentiometers and two buttons along the board edge">
+        <figcaption><span class="th">VR1–VR4 และ SW5/SW6</span><span class="en">VR1–VR4 and SW5/SW6</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="credits">
+  <div class="wrap">
+    <div class="kicker reveal">08 · <span class="th">เครดิต</span><span class="en">CREDITS</span></div>
+    <h2 class="reveal"><span class="th">ใครทำ และขอบคุณใคร</span><span class="en">Who made it, and thanks</span></h2>
+    <div class="cred">
+      <div class="box reveal">
+        <h3><span class="th">พัฒนาโดย</span><span class="en">Engineered by</span></h3>
+        <p><b style="color:var(--ink)"><span class="th">อาจารย์ ดร.ณัทกร เกษมสำราญ (NKR)</span><span class="en">Dr. Natthakorn Kasamsumran (NKR)</span></b><br>
+          Embedded Systems and IC Design (ESID) Research Laboratory, Department of Electrical Engineering,
+          Faculty of Engineering, Chulalongkorn University</p>
+        <h3 style="margin-top:18px"><span class="th">ขอบคุณ</span><span class="en">With thanks to</span></h3>
+        <ul>
+          <li><span class="th">ผศ. ดร.สุรีย์ พุ่มรินทร์ (SPR) แล็บ ESID ผู้ร่วมรับ TESAIoT Development Kit จาก TESA</span>
+              <span class="en">Asst. Prof. Dr. Suree Pumrin (SPR), ESID, who together with the author received the kits from TESA</span></li>
+          <li><span class="th">โครงการ TESAIoT ของสมาคมสมองกลฝังตัวไทย (TESA) สำหรับบอร์ด, board support package และความรู้เรื่องบอร์ด</span>
+              <span class="en">The TESAIoT programme of the Thai Embedded Systems Association (TESA), for the kit, board support package and board knowledge</span></li>
+          <li><span class="th">Infineon Technologies สำหรับ ModusToolbox และ code example</span><span class="en">Infineon Technologies, for ModusToolbox and its code examples</span></li>
+        </ul>
+      </div>
+      <div class="box reveal">
+        <h3><span class="th">การอ้างอิง</span><span class="en">Citing</span></h3>
+        <p><span class="th">ถ้างานนี้ช่วยรายวิชา โครงงาน วิทยานิพนธ์ หรือบทความของคุณ กรุณาอ้างอิง</span><span class="en">If this helps your course, project, thesis or paper, please cite it.</span></p>
+        <div class="cite" id="cite">N. Kasamsumran, AIoT PSoC Edge E84 by NKR ESID CUEE (version {{VERSION}}), Embedded Systems and IC Design (ESID) Research Laboratory, Department of Electrical Engineering, Faculty of Engineering, Chulalongkorn University, 2026. https://github.com/myelosoft/cuee-aiot-e84<button class="copy" id="copyCite">Copy</button></div>
+        <p style="margin-top:12px"><span class="th">โค้ด เว็บ เครื่องมือ และเอกสารเป็น Apache-2.0 ส่วนของบุคคลที่สามใช้ไลเซนส์ของตัวเอง</span><span class="en">Code, web page, tools and docs are Apache-2.0; third-party parts keep their own licences.</span>
+          <a data-docs="CREDITS" href="docs/CREDITS/">CREDITS →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Dr. Natthakorn Kasamsumran (NKR), ESID Research Laboratory, Chulalongkorn University · Apache-2.0<br>
+      “PSoC” and “OPTIGA” are trademarks of Infineon Technologies AG. This project is not affiliated with or endorsed by Infineon or TESA.</div>
+    <div><a href="https://github.com/myelosoft/cuee-aiot-e84">GitHub</a> · <a data-docs="README" href="docs/th/">Docs</a> · <a href="demo/">Demo</a> ·
+      <a href="https://github.com/myelosoft/cuee-aiot-e84/blob/main/CHANGELOG.md">Changelog</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  /* ---------- language ---------- */
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  function setLang(l) {
+    document.documentElement.lang = l; document.documentElement.dataset.lang = l; store.set('cuee-lang', l);
+    document.querySelectorAll('[data-docs]').forEach((a) => {
+      const page = a.dataset.docs;
+      a.href = page === 'CREDITS' ? 'docs/CREDITS/' : 'docs/' + l + '/' + (page === 'README' ? '' : page + '/');
+    });
+    if (window.tourShow) window.tourShow(current);
+  }
+  const q = new URLSearchParams(location.search).get('lang');
+  const saved = q || store.get('cuee-lang') || ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en');
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  /* ---------- board tour (positions are % of assets/photos/board-top.webp) ---------- */
+  const SPOTS = [
+    { x: 22, y: 33, th: ['PSoC™ Edge E84 AI Kit (SoM)', 'หัวใจของบอร์ด: CM33 สองตัว CM55 และ NPU Ethos-U55 พร้อม Wi-Fi/Bluetooth, QSPI flash, IMU BMI270, เข็มทิศ BMM350, ความดัน DPS368, อุณหภูมิ/ความชื้น SHT40 และ LED สองดวง เสียบ USB-C ที่ช่อง KitProg3 เพื่อ flash และดู serial console'],
+      en: ['PSoC™ Edge E84 AI Kit (SoM)', 'The heart of the kit: two Cortex-M33s, a Cortex-M55 and the Ethos-U55 NPU, with Wi-Fi/Bluetooth, QSPI flash, BMI270 IMU, BMM350 compass, DPS368 pressure, SHT40 temperature/humidity and two LEDs. Plug USB-C into the KitProg3 port to flash and for the serial console.'],
+      tags: ['CM33 + CM55', 'Ethos-U55', 'Wi-Fi'], doc: '02-hardware' },
+    { x: 17, y: 10, th: ['กล้อง OV7675', 'QVGA 320×240 ส่งภาพผ่าน DVP ให้ NPU รัน YOLOv8n ราว 62 ms ต่อเฟรม เปิดเฉพาะตอนกด Start ในหน้า Vision ไม่ใช้พร้อม Modbus เพราะใช้ขาร่วมกัน'],
+      en: ['OV7675 camera', 'QVGA 320×240 over DVP into the NPU (YOLOv8n, about 62 ms per frame). Powered only while Vision is started; not usable together with Modbus because they share pins.'],
+      tags: ['CM55', 'CAM switch ON'], sw: true, doc: '05-vision' },
+    { x: 68, y: 25, th: ['จอสัมผัส 4.3 นิ้ว', '800×480 MIPI-DSI พร้อม touch FT5406 วาดด้วย LVGL 9 มีหกหน้า: Home, Motion, Env, Board, Wi-Fi, Vision รองรับภาษาไทยด้วยฟอนต์ Sarabun และแสดง QR สำหรับเปิดแดชบอร์ด'],
+      en: ['4.3-inch touchscreen', '800×480 MIPI-DSI with FT5406 touch, drawn with LVGL 9. Six pages — Home, Motion, Env, Board, Wi-Fi, Vision — with Thai text (Sarabun) and a QR code to open the dashboard.'],
+      tags: ['CM55', 'LVGL 9'], doc: '04-screen-and-web' },
+    { x: 80, y: 60, th: ['RGB LED matrix 16×8', 'DFRobot DFR0522 วาดพิกเซลจากเว็บได้ และมีโหมดตามเซนเซอร์: Pots, Compass, Radar, Sound ต้องเปิดสวิตช์ RGB (SW11) เพื่อจ่ายไฟ 5 V'],
+      en: ['16×8 RGB LED matrix', 'DFRobot DFR0522. Paint pixels from the web page or pick a sensor mode: Pots, Compass, Radar, Sound. Needs the RGB switch (SW11) for its 5 V supply.'],
+      tags: ['CM55', 'SW11 (RGB) ON'], sw: true, doc: '02-hardware' },
+    { x: 57, y: 68, th: ['สวิตช์ RGB / CAN / 485', 'RGB (SW11) จ่ายไฟให้ RGB matrix · 485 (SW14) ต่อขา RE/DE เข้ากับตัวรับส่ง RS-485 เปิดเฉพาะตอนใช้ Modbus · CAN ยังไม่ได้ใช้ในเฟิร์มแวร์นี้'],
+      en: ['RGB / CAN / 485 switches', 'RGB (SW11) powers the RGB matrix · 485 (SW14) connects RE/DE to the RS-485 transceiver — on only while you use Modbus · CAN is not used by this firmware yet.'],
+      tags: ['SW11', 'SW14'], sw: true, doc: '02-hardware' },
+    { x: 74, y: 75, th: ['CapSense ปุ่มสัมผัสและ slider', 'ปุ่ม H สองปุ่มและ slider อ่านด้วยชิป PSoC 4000T ใช้ในหน้า Board และเป็นตัวแปรในกฎได้ ต้องเปิดสวิตช์ CS (SW12)'],
+      en: ['CapSense buttons and slider', 'Two touch buttons and a slider read by a PSoC 4000T. Shown on the Board page and usable in rules. Needs the CS switch (SW12).'],
+      tags: ['CM55', 'SW12 (CS) ON'], sw: true, doc: '02-hardware' },
+    { x: 86, y: 88, th: ['ปุ่ม SW1–SW4', 'ปุ่มกด SW1/SW2 และสวิตช์เลื่อน SW3/SW4 อ่านผ่านชิป CapSense (ต้องใช้เฟิร์มแวร์ controller โปรโตคอล 0x0D/0x0E)'],
+      en: ['Buttons SW1–SW4', 'Push buttons SW1/SW2 and slide switches SW3/SW4 are read through the CapSense controller (needs its 0x0D/0x0E protocol firmware).'],
+      tags: ['CM55'], doc: '02-hardware' },
+    { x: 97, y: 57, th: ['ปุ่ม SW5 / SW6', 'ต่อกับ P17.7 / P17.5 ซึ่งใช้ร่วมกับกล้องและ RS-485 เฟิร์มแวร์จัดการให้อัตโนมัติ และป้องกันการลัดวงจรของ SW6 ตั้งแต่บูต'],
+      en: ['Buttons SW5 / SW6', 'On P17.7 / P17.5, shared with the camera and RS-485. The firmware hands the pins over safely and protects against the SW6 short at boot.'],
+      tags: ['CM33', 'shared pins'], doc: '02-hardware' },
+    { x: 58, y: 93, th: ['RS-485 (Modbus RTU)', 'ขั้ว A B G ต่อเซนเซอร์อุตสาหกรรมเช่น XY-MD02 บอร์ดเป็น Modbus master อ่านได้สูงสุด 16 จุด ค่าเข้า MQTT และกฎ มีเครื่องมือดูเฟรมและ CRC'],
+      en: ['RS-485 (Modbus RTU)', 'A B G terminal for industrial sensors such as the XY-MD02. The board is a Modbus master: up to 16 points, values on MQTT and in rules, with frame and CRC tools.'],
+      tags: ['CM33', 'SW14 (485) ON'], sw: true, doc: '08-modbus' },
+    { x: 40, y: 93, th: ['CAN', 'ขั้ว H L G ของ CAN ยังไม่ได้ใช้ในเฟิร์มแวร์นี้ และขาซ้อนกับขาข้อมูลกล้อง (P16.2/P16.3)'],
+      en: ['CAN', 'H L G terminal. Not used by this firmware yet; its pins overlap the camera data lines (P16.2/P16.3).'],
+      tags: ['roadmap'], doc: '02-hardware' },
+    { x: 11, y: 63, th: ['mikroBUS + OPTIGA™ Trust M', 'ช่อง mikroBUS สามช่อง ช่องที่ 2 มี OPTIGA™ Trust M (secure element) อยู่ในแผนงานสำหรับเก็บกุญแจ TLS ระวังว่าขาซ้อนกับกล้อง'],
+      en: ['mikroBUS + OPTIGA™ Trust M', 'Three mikroBUS sockets; #2 holds an OPTIGA™ Trust M secure element, planned for TLS keys. Mind the overlap with the camera pins.'],
+      tags: ['roadmap'], doc: '19-advanced-development' },
+    { x: 40, y: 55, th: ['header แบบ Arduino', 'ขา I2C, SPI, UART และ PWM สำหรับต่ออุปกรณ์เพิ่ม เช่น เซนเซอร์ I2C ภายนอก (อยู่ในแผนงาน)'],
+      en: ['Arduino-style headers', 'I2C, SPI, UART and PWM pins for add-ons such as external I2C sensors (on the roadmap).'],
+      tags: ['roadmap'], doc: '19-advanced-development' },
+    { x: 7, y: 51, th: ['USB-PD', 'ช่องจ่ายไฟของบอร์ดฐาน'], en: ['USB-PD', 'Power input of the base board.'], tags: ['power'], doc: '02-hardware' },
+    { x: 70, y: 90, th: ['SWD และ I2C', 'header สำหรับ debugger ภายนอกและบัส I2C'], en: ['SWD and I2C headers', 'For an external debugger and the I2C bus.'], tags: ['debug'], doc: '02-hardware' },
+  ];
+  const board = document.getElementById('board'), panel = document.getElementById('panel');
+  let current = 0;
+  SPOTS.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'hs'; b.style.left = s.x + '%'; b.style.top = s.y + '%'; b.textContent = i + 1;
+    b.setAttribute('aria-label', (i + 1) + ': ' + s.en[0]);
+    b.addEventListener('click', () => tourShow(i));
+    board.appendChild(b);
+  });
+  const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function tourShow(i) {
+    current = (i + SPOTS.length) % SPOTS.length;
+    const s = SPOTS[current], l = document.documentElement.dataset.lang, t = s[l] || s.en;
+    board.querySelectorAll('.hs').forEach((b, k) => b.classList.toggle('on', k === current));
+    const tags = s.tags.map((g) => `<span class="tag ${/^CM/.test(g) ? 'core' : (/SW|switch/.test(g) ? 'sw' : '')}">${esc(g)}</span>`).join('');
+    panel.innerHTML = `<div class="no">${String(current + 1).padStart(2, '0')} / ${SPOTS.length}</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p>
+      <div class="tags">${tags}</div>
+      <a class="more" href="docs/${l}/${s.doc}/">${l === 'th' ? 'อ่านเพิ่มในเอกสาร →' : 'Read more in the docs →'}</a>
+      <div class="nav"><button data-d="-1">← ${l === 'th' ? 'ก่อนหน้า' : 'Previous'}</button><button data-d="1">${l === 'th' ? 'ถัดไป' : 'Next'} →</button></div>`;
+    panel.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => tourShow(current + Number(b.dataset.d))));
+  }
+  window.tourShow = tourShow;
+  board.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') tourShow(current + 1); if (e.key === 'ArrowLeft') tourShow(current - 1); });
+
+  setLang(saved === 'en' ? 'en' : 'th');
+  tourShow(0);
+
+  /* ---------- demo (loaded on demand) ---------- */
+  document.getElementById('demoGo').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'demo/'; f.title = 'Live dashboard demo (simulated board)'; f.loading = 'eager';
+    const v = document.getElementById('demoView'); v.innerHTML = ''; v.appendChild(f);
+  });
+
+  /* ---------- cite ---------- */
+  document.getElementById('copyCite').addEventListener('click', (e) => {
+    const txt = document.getElementById('cite').firstChild.textContent.trim();
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { e.target.textContent = '✓'; },
+      () => { e.target.textContent = '—'; });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((x) => {
+    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 }) : null;
+  document.querySelectorAll('.reveal').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
+})();
+</script>
+</body>
+</html>

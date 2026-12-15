@@ -23,6 +23,9 @@ Status marks: **board** = confirmed on real hardware · **PC** = tested with the
 - Guides for beginners and teachers: *Learning and teaching* (where to start by role, 12 labs, running a class,
   project ideas, research uses, citing), a *Glossary*, ModusToolbox installation steps and “try it without a board”
   in *Getting started*. The dashboard mock server now starts with no arguments (`--port`, `--help`).
+- Project website (https://myelosoft.github.io/cuee-aiot-e84/): landing page with an interactive board tour from real photos, a live demo
+  of the real dashboard against an in-browser simulated board, and a searchable Thai/English docs site (Material for
+  MkDocs), built by `tools/build_site.py` and published by `.github/workflows/pages.yml`.
 - *Advanced development* guide for developers who fork the project: identity checklist, design invariants, memory
   and timing budgets, debugging, library upgrades, porting, roadmap starting points and product hardening.
 - Licence housekeeping: SPDX headers on project sources, full BSD-3 text for the BMI270 data, change notices on the

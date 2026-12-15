@@ -1,0 +1,46 @@
+/* Docs site theme — matches the landing page and the LCD UI (orange accent).
+ * AIoT PSoC Edge E84 by NKR ESID CUEE · Apache-2.0 */
+@font-face { font-family: "Sarabun"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/sarabun-400.woff2") format("woff2"); }
+@font-face { font-family: "Sarabun"; font-weight: 700; font-display: swap; src: url("../../assets/fonts/sarabun-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../../assets/fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; font-display: swap; src: url("../../assets/fonts/inter-800.woff2") format("woff2"); }
+
+:root {
+  --md-text-font: "Inter", "Sarabun", system-ui, "Segoe UI", "Leelawadee UI", "Noto Sans Thai", sans-serif;
+  --md-code-font: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+}
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #e2742a;
+  --md-primary-fg-color--light: #f28b3b;
+  --md-primary-fg-color--dark: #c75f1a;
+  --md-accent-fg-color: #0aa6c9;
+  --md-typeset-a-color: #c75f1a;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #121826;
+  --md-primary-fg-color--light: #1b2335;
+  --md-primary-fg-color--dark: #0b0f18;
+  --md-accent-fg-color: #7fe7ff;
+  --md-default-bg-color: #0b0f18;
+  --md-default-bg-color--light: #111827;
+  --md-code-bg-color: #121a2a;
+  --md-typeset-a-color: #ffab6b;
+  --md-footer-bg-color: #070b12;
+}
+[data-md-color-scheme="slate"] .md-header, [data-md-color-scheme="slate"] .md-tabs {
+  background: linear-gradient(90deg, #0b0f18, #141c2e);
+  border-bottom: 1px solid rgba(242, 139, 59, .25);
+}
+.md-typeset { font-size: .78rem; line-height: 1.7; }
+.md-typeset h1 { font-weight: 800; letter-spacing: -.01em; color: var(--md-default-fg-color); }
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset img { border-radius: 10px; }
+.md-typeset blockquote { border-left-color: #f28b3b; }
+
+/* home page language cards */
+.lang-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.lang-cards a { display: block; padding: 1.2rem 1.4rem; border-radius: 14px; border: 1px solid rgba(242, 139, 59, .45);
+  background: linear-gradient(160deg, rgba(242, 139, 59, .12), rgba(10, 166, 201, .06)); color: inherit !important; }
+.lang-cards a:hover { border-color: #f28b3b; transform: translateY(-1px); }
+.lang-cards b { display: block; font-size: 1.1rem; margin-bottom: .3rem; }

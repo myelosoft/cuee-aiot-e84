@@ -69,3 +69,24 @@ python3 tools/dashboard_mock_server.py
 ได้ `dist/cuee-e84-v<เวอร์ชัน>/` และ `dist/cuee-e84-v<เวอร์ชัน>.zip`: hex สำหรับ flash, ELF ของแต่ละคอร์ไว้ debug,
 flow ของ Node-RED, ตัวจำลองและเครื่องมือ AI, README, เครดิต และ `SHA256SUMS`
 flash hex ด้วย ModusToolbox Programmer หรือใช้ `make program` จากซอร์ส
+
+## 11.7 เว็บไซต์ของโปรเจกต์
+
+เว็บไซต์ที่ **https://myelosoft.github.io/cuee-aiot-e84/** มีสามส่วน สร้างจาก repo นี้ทั้งหมดด้วย `tools/build_site.py`
+
+| ส่วน | ซอร์ส | ที่อยู่ |
+|---|---|---|
+| หน้าแรกพร้อมทัวร์บอร์ดแบบกดดูทีละจุด (ไทย / อังกฤษ) | `site/index.html`, `site/assets/` | `/` |
+| เดโมสด: หน้าแดชบอร์ดตัวจริงต่อกับบอร์ดจำลองในเบราว์เซอร์ | `proj_cm33_ns/web/` + `site/demo/mock-api.js` | `/demo/` |
+| เว็บเอกสารที่ค้นหาได้ (Material for MkDocs) | `docs/` + `site/mkdocs.yml` | `/docs/th/`, `/docs/en/` |
+
+```bash
+pip install "mkdocs==1.6.1" "mkdocs-material==9.7.7"
+python3 tools/build_site.py --serve      # build แล้วเปิด http://127.0.0.1:8000/cuee-aiot-e84/
+python3 tools/build_site.py --no-docs    # เฉพาะหน้าแรกและเดโม ไม่ต้องลงแพ็กเกจเพิ่ม
+```
+
+`.github/workflows/pages.yml` build และเผยแพร่เว็บใหม่ทุกครั้งที่ push เข้า `main` แล้วมีการแก้เอกสาร เว็บไซต์ หรือหน้าแดชบอร์ด
+(ตั้งค่าครั้งเดียว: *Settings → Pages → Source: GitHub Actions*) การ build เอกสารเป็นโหมด strict ลิงก์หรือ anchor ที่เสียจะทำให้ build ไม่ผ่าน
+`site/demo/mock-api.js` ทำงานแบบเดียวกับ `tools/dashboard_mock_server.py` เมื่อ API เปลี่ยน ให้แก้ทั้งสองไฟล์
+

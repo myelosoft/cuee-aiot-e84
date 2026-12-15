@@ -157,6 +157,8 @@ FWL=/cygdrive/c/Infineon/Tools/ModusToolboxProgtools-1.9/fw-loader/bin/fw-loader
 
 ## 1.10 ลองโดยไม่มีบอร์ด
 
+เร็วที่สุด: เปิด[เดโมสด](https://myelosoft.github.io/cuee-aiot-e84/demo/) — หน้าเดียวกันนี้ในเบราว์เซอร์ ไม่ต้องติดตั้งอะไร
+
 mock server คือบอร์ดจำลองที่เสิร์ฟหน้าเว็บตัวจริงพร้อมค่าทดสอบที่ขยับตลอด ทุกการ์ดใช้ได้ รวมถึง AI Studio, กฎ และ Modbus
 ต้องการแค่ Python 3 — ไม่ต้องมีบอร์ด ไม่ต้องลง ModusToolbox ไม่ต้องลงแพ็กเกจเพิ่ม
 

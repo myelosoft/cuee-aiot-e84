@@ -9,6 +9,8 @@ Makefile    text eol=lf
 # Binary files
 *.png       binary
 *.webp      binary
+*.woff2     binary
+*.jpg       binary
 *.FLM       binary
 *.cai       binary
 

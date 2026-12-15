@@ -10,7 +10,7 @@ Vision บน NPU, Edge AI ที่เทรนในเบราว์เซ�
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![ModusToolbox](https://img.shields.io/badge/ModusToolbox-3.6-1a1a2e)](docs/th/01-getting-started.md)
 
-[English](README.md) · **ภาษาไทย**
+[English](README.md) · **ภาษาไทย** · **[เว็บไซต์](https://myelosoft.github.io/cuee-aiot-e84/?lang=th)** · **[ลองเดโม](https://myelosoft.github.io/cuee-aiot-e84/demo/)** · **[เว็บเอกสาร](https://myelosoft.github.io/cuee-aiot-e84/docs/th/)**
 
 <img src="docs/images/social-preview.png" alt="AIoT PSoC Edge E84 by NKR ESID CUEE: เฟิร์มแวร์เปิดสำหรับ TESAIoT Development Kit พร้อมหน้าจอ LCD, Vision บน NPU, Edge AI Studio, MQTT, Modbus RTU, กฎอัตโนมัติ และเว็บแดชบอร์ด" width="100%">
 
@@ -38,7 +38,7 @@ Vision บน NPU, Edge AI ที่เทรนในเบราว์เซ�
 | อาจารย์ที่เตรียมรายวิชา | [การจัดการเรียนการสอนในชั้น](docs/th/17-learning-and-teaching.md#174-การจัดการเรียนการสอนในชั้น) และ [ไอเดียโครงงาน](docs/th/17-learning-and-teaching.md#175-ไอเดียโครงงาน) |
 | นักวิจัย | [การใช้ในงานวิจัย](docs/th/17-learning-and-teaching.md#176-การใช้ในงานวิจัย) และ [การอ้างอิง](#การอ้างอิง) |
 | นักพัฒนาสายแข็งที่จะต่อยอดเอง | [การพัฒนาขั้นสูง](docs/th/19-advanced-development.md) — fork, กติกาที่ห้ามละเมิด, งบหน่วยความจำ, port, roadmap |
-| ยังไม่มีบอร์ด | `python3 tools/dashboard_mock_server.py` แล้วเปิด http://127.0.0.1:8765/ ([รายละเอียด](docs/th/01-getting-started.md#110-ลองโดยไม่มีบอร์ด)) |
+| ยังไม่มีบอร์ด | ลอง[เดโมในเบราว์เซอร์](https://myelosoft.github.io/cuee-aiot-e84/demo/) หรือรัน `python3 tools/dashboard_mock_server.py` ([รายละเอียด](docs/th/01-getting-started.md#110-ลองโดยไม่มีบอร์ด)) |
 
 ใช้ แก้ไข และนำไปสอนได้ฟรี ทั้งนิสิต นักศึกษา และอาจารย์ทุกสถาบัน คำศัพท์ที่ไม่คุ้นดูได้ที่ [อภิธานศัพท์](docs/th/18-glossary.md)
 
@@ -162,7 +162,7 @@ make program
 
 ## เครดิต
 
-พัฒนาโดย **ดร.ณัทกร เกษมสำราญ (Dr. Natthakorn Kasamsumran, NKR)**
+พัฒนาโดย **อาจารย์ ดร.ณัทกร เกษมสำราญ (Dr. Natthakorn Kasamsumran, NKR)**
 ห้องปฏิบัติการวิจัย Embedded Systems and IC Design (ESID) ภาควิชาวิศวกรรมไฟฟ้า คณะวิศวกรรมศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย
 
 ### กิตติกรรมประกาศ

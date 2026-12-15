@@ -1,0 +1,58 @@
+# Builds the project website (landing page, live demo, docs) and publishes it on GitHub Pages:
+#   https://myelosoft.github.io/cuee-aiot-e84/
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "site/**"
+      - "proj_cm33_ns/web/**"
+      - "shared/include/app_shared.h"
+      - "tools/build_site.py"
+      - "tools/embed_web.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MkDocs Material
+        run: python -m pip install "mkdocs==1.6.1" "mkdocs-material==9.7.7"
+
+      - name: Build landing page, live demo and docs
+        run: python3 tools/build_site.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

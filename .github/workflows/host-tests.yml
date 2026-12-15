@@ -29,5 +29,8 @@ jobs:
       - name: Repository checks (docs links, web page, changelog)
         run: python3 tools/check_repo.py
 
+      - name: Website builds (landing page + live demo)
+        run: python3 tools/build_site.py --no-docs
+
       - name: Host test suite
         run: bash tests/host/run.sh

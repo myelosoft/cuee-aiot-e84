@@ -71,3 +71,25 @@ simulations. After editing the page run `python3 tools/embed_web.py` and rebuild
 Creates `dist/cuee-e84-v<version>/` and `dist/cuee-e84-v<version>.zip`: the flashable hex, ELF files of each core
 for debugging, the Node-RED flows, the simulator and the AI tool, README files, credits and `SHA256SUMS`.
 Flash the hex with the ModusToolbox Programmer, or use `make program` from source.
+
+## 11.7 Project website
+
+The website at **https://myelosoft.github.io/cuee-aiot-e84/** has three parts, all built from this repository by `tools/build_site.py`:
+
+| Part | Source | Address |
+|---|---|---|
+| Landing page with the interactive board tour (Thai / English) | `site/index.html`, `site/assets/` | `/` |
+| Live demo: the real dashboard page talking to a simulated board in the browser | `proj_cm33_ns/web/` + `site/demo/mock-api.js` | `/demo/` |
+| Searchable docs site (Material for MkDocs) | `docs/` + `site/mkdocs.yml` | `/docs/th/`, `/docs/en/` |
+
+```bash
+pip install "mkdocs==1.6.1" "mkdocs-material==9.7.7"
+python3 tools/build_site.py --serve      # build, then open http://127.0.0.1:8000/cuee-aiot-e84/
+python3 tools/build_site.py --no-docs    # landing page and demo only, no extra packages
+```
+
+`.github/workflows/pages.yml` rebuilds and publishes the site on every push to `main` that touches the docs, the
+site or the web page (one-time setup: *Settings → Pages → Source: GitHub Actions*). The docs build runs in strict
+mode, so a broken link or anchor fails it. `site/demo/mock-api.js` mirrors `tools/dashboard_mock_server.py`: change
+both when the API changes.
+

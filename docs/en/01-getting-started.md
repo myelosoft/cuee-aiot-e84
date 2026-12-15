@@ -166,6 +166,8 @@ The image contains Infineon libraries: flash it onto your own boards freely, but
 
 ## 1.10 Try it without a board
 
+Quickest: open the [live demo](https://myelosoft.github.io/cuee-aiot-e84/demo/) — the same page, in your browser, nothing to install.
+
 The mock server is a fake board that serves the real web page with moving test data. Every card works, including
 AI Studio, rules and Modbus. You only need Python 3 — no board, no ModusToolbox, no extra packages.
 
